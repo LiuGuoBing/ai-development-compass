@@ -1,0 +1,80 @@
+$ErrorActionPreference = "Stop"
+
+$root = Resolve-Path (Join-Path $PSScriptRoot "..")
+Set-Location $root
+
+Write-Host "== Check T00-T19 template files =="
+$expected = 0..19 | ForEach-Object { "T{0:D2}" -f $_ }
+$files = Get-ChildItem -LiteralPath ".\02_模板库" -File -Filter "T*_模板_*.md" |
+  ForEach-Object {
+    if ($_.Name -match "^(T\d\d)_") { $matches[1] }
+  } |
+  Sort-Object -Unique
+
+$titles = Select-String -Path ".\02_模板库\T*_模板_*.md" -Pattern "^# T[0-9][0-9]" |
+  ForEach-Object {
+    if ($_.Line -match "# (T\d\d)") { $matches[1] }
+  } |
+  Sort-Object -Unique
+
+$missingFiles = $expected | Where-Object { $_ -notin $files }
+$missingTitles = $expected | Where-Object { $_ -notin $titles }
+
+if ($missingFiles) {
+  Write-Host "Missing template files: $($missingFiles -join ', ')" -ForegroundColor Red
+} else {
+  Write-Host "Template files complete." -ForegroundColor Green
+}
+
+if ($missingTitles) {
+  Write-Host "Missing template titles: $($missingTitles -join ', ')" -ForegroundColor Red
+} else {
+  Write-Host "Template titles complete." -ForegroundColor Green
+}
+
+Write-Host "== Check old unnumbered template references =="
+$oldPattern = "模板_(通用文档基础框架|业务背景与目标|PRD需求文档|功能清单|需求澄清问题清单|用户故事文档|页面需求与交互说明|标准化业务流程图|最小功能模块拆分|需求变更记录|UI走查清单|技术方案设计|API接口文档|数据库设计|AI编码任务清单|AI代码Review清单|联调记录|测试计划与用例|缺陷记录与回归清单|验收报告)\.md"
+$oldRefs = Get-ChildItem -Recurse -File -Include "*.md", "*.html" |
+  Select-String -Pattern $oldPattern |
+  Where-Object {
+    $line = $_.Line
+    $match = [regex]::Match($line, $oldPattern)
+    if (-not $match.Success) { return $false }
+    $prefixStart = [Math]::Max(0, $match.Index - 4)
+    $prefix = $line.Substring($prefixStart, $match.Index - $prefixStart)
+    return ($prefix -notmatch "T\d\d_$")
+  }
+
+if ($oldRefs) {
+  Write-Host "Old unnumbered template references found:" -ForegroundColor Yellow
+  $oldRefs
+} else {
+  Write-Host "No old unnumbered template references found." -ForegroundColor Green
+}
+
+Write-Host "== Check platform rule entry files =="
+$required = @(
+  "AGENTS.md",
+  "CLAUDE.md",
+  "CURSOR.md",
+  ".cursor\rules\ai-development-guidelines.mdc",
+  "README_文件索引.md"
+)
+
+foreach ($file in $required) {
+  if (Test-Path -LiteralPath $file) {
+    Write-Host "Found: $file" -ForegroundColor Green
+  } else {
+    Write-Host "Missing: $file" -ForegroundColor Red
+  }
+}
+
+Write-Host "== Check new maintenance directories =="
+$dirs = @("skills", "vault", "evals", "rules", "hooks")
+foreach ($dir in $dirs) {
+  if (Test-Path -LiteralPath $dir) {
+    Write-Host "Found: $dir" -ForegroundColor Green
+  } else {
+    Write-Host "Missing: $dir" -ForegroundColor Red
+  }
+}

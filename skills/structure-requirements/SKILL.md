@@ -1,0 +1,34 @@
+---
+name: structure-requirements
+description: Turn incomplete product input into structured requirements. Use when requirements need clarification, user stories, business process diagrams, acceptance criteria, requirement traceability, or a shared product-development-testing understanding before module splitting.
+---
+
+# Structure Requirements
+
+## Inputs
+
+- Business background, PRD draft, function list, prototype or process notes.
+- Existing clarification questions and stakeholder answers.
+
+## Actions
+
+1. Generate or update `T04_模板_需求澄清问题清单.md`.
+2. Prioritize questions as P0, P1, P2. P0 blocks design or coding.
+3. Convert confirmed needs into `T05_模板_用户故事文档.md`.
+4. Draw or update business process with `T07_模板_标准化业务流程图.md`.
+5. Confirm main flow, branch flow, abnormal flow, state change, data change, permission, and audit needs.
+6. Link user stories, process nodes, function points, and acceptance criteria.
+
+## Outputs
+
+- Closed and open clarification list.
+- User stories.
+- Standard business process diagram.
+- Acceptance criteria draft.
+- Requirement traceability relation.
+
+## Exit Criteria
+
+- P0 clarification questions are closed.
+- Core business flow is confirmed by product, development, and test.
+- Acceptance criteria can be used to split minimum modules.

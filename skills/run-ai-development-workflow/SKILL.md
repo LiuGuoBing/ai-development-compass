@@ -1,0 +1,46 @@
+---
+name: run-ai-development-workflow
+description: Orchestrate the full company AI-assisted software development workflow. Use when a user wants to start, diagnose, advance, or govern an end-to-end AI-assisted project from kickoff through requirements, module splitting, technical design, AI coding tasks, review, testing, delivery, and retrospective.
+---
+
+# Run AI Development Workflow
+
+## Purpose
+
+Use this as the top-level dispatcher for a project. First determine the project's current phase, then invoke the matching phase skill or produce the next-stage checklist.
+
+## Phase Map
+
+| Phase | Use Skill | Main Outputs |
+|---|---|---|
+| Project kickoff | `project-kickoff-governance` | RACI, AI boundary, stage gate |
+| Product context | `collect-product-context` | Business background, PRD, function list |
+| Requirement structuring | `structure-requirements` | Clarification list, user stories, process map |
+| Minimum module split | `split-minimum-modules` | Full-stack minimum modules |
+| Technical design | `design-technical-solution` | Tech design, API, database, permission |
+| AI task planning | `plan-ai-coding-tasks` | AI coding task list and context package |
+| Coding and review | `execute-ai-coding-review` | Code changes, review record, validation result |
+| Test and acceptance | `test-accept-delivery` | Test cases, defects, acceptance report |
+| Retrospective | `retrospect-and-improve` | AI effect metrics, failure cases, rule/template updates |
+
+## Operating Steps
+
+1. Read `README_文件索引.md`, `AGENTS.md`, `vault/project-state.md`, and `00_入口总览/AI辅助开发推进主线.md`.
+2. Identify the current project phase from available artifacts, not from assumptions.
+3. If the phase is unclear, list missing inputs and propose the earliest safe phase to start.
+4. For the selected phase, produce:
+   - inputs already available
+   - inputs missing
+   - actions to execute
+   - expected outputs and templates
+   - phase exit conditions
+5. Update or recommend updates to `vault/project-state.md` when long-lived status changes.
+6. Record repeated failures in `evals/failure-cases.md`.
+7. Run `hooks/check-consistency.ps1` after changing shared templates, rules, or skill indexes.
+
+## Guardrails
+
+- Do not skip requirement structuring just because coding can start.
+- Treat one minimum module as a business closure across frontend, backend, database, permission, exception, test, and acceptance.
+- Keep AI tasks small enough to review and test.
+- Human review owns final quality; AI output is not automatically accepted.
