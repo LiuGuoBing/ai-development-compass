@@ -7,7 +7,7 @@ description: Orchestrate the full company AI-assisted software development workf
 
 ## Purpose
 
-Use this as the top-level dispatcher for a project. First determine the project's current phase, then invoke the matching phase skill or produce the next-stage checklist.
+Use this as the top-level dispatcher for a project. First determine the project's current phase, then invoke the matching phase skill or produce the next-stage checklist and stage handoff summary.
 
 ## Phase Map
 
@@ -34,9 +34,19 @@ Use this as the top-level dispatcher for a project. First determine the project'
    - actions to execute
    - expected outputs and templates
    - phase exit conditions
-5. Update or recommend updates to `vault/project-state.md` when long-lived status changes.
-6. Record repeated failures in `evals/failure-cases.md`.
-7. Run `hooks/check-consistency.ps1` after changing shared templates, rules, or skill indexes.
+5. Produce stage handoff output:
+   - current phase conclusion
+   - whether the current phase can close
+   - whether the next phase can start
+   - current risks and blockers
+   - recommended next step
+6. Recommend status artifact updates:
+   - update `current-state` when progress or blockers change
+   - update `roadmap` when priorities or phase sequence changes
+   - generate or refresh `handoff` when work crosses sessions, people, or tools
+7. Update or recommend updates to `vault/project-state.md` when long-lived status changes.
+8. Record repeated failures in `evals/failure-cases.md`.
+9. Run `hooks/check-consistency.ps1` after changing shared templates, rules, or skill indexes.
 
 ## Guardrails
 

@@ -12,12 +12,15 @@ description: Collect and normalize product and business context before AI-assist
 
 ## Actions
 
-1. Sort available material into business background, scope, roles, flows, pages, data fields, permissions, exceptions, and acceptance notes.
-2. Use `T01_模板_业务背景与目标.md` for why the project exists and how success is measured.
-3. Use `T02_模板_PRD需求文档.md` for business rules, page requirements, and acceptance criteria.
-4. Use `T03_模板_功能清单.md` for module list, priority, version boundary, and status.
-5. Use `T04_模板_需求澄清问题清单.md` for missing or conflicting information.
-6. Mark unknowns clearly instead of inventing product decisions.
+1. Sort available material into business background, scope, roles, flows, pages, page states, data fields, permissions, exceptions, and acceptance notes.
+2. Evaluate requirement clarity before treating the input as ready. Check whether goals, roles, flows, fields, permissions, exceptions, and acceptance have enough information.
+3. Prioritize source collection in this order when relevant: prototype or page state material, business flow material, PRD or meeting notes, field and permission rules, then supplementary attachments.
+4. Use `T01_模板_业务背景与目标.md` for why the project exists and how success is measured.
+5. Use `T02_模板_PRD需求文档.md` for business rules, page requirements, and acceptance criteria.
+6. Use `T03_模板_功能清单.md` for module list, priority, version boundary, and status.
+7. Use `T04_模板_需求澄清问题清单.md` for missing or conflicting information.
+8. Continue asking for missing information when unknowns block requirement clarity. Do not fill gaps by invention.
+9. Mark whether the requirement should enter prototype validation. Recommend prototype validation for page-heavy, interaction-heavy, exploratory, or obviously incomplete inputs.
 
 ## Outputs
 
@@ -26,9 +29,12 @@ description: Collect and normalize product and business context before AI-assist
 - Function list.
 - Clarification question list.
 - Initial acceptance criteria.
+- Requirement clarity conclusion.
+- Prototype validation recommendation or exemption note.
 
 ## Exit Criteria
 
 - At least one usable source exists: PRD, prototype, function list, process notes, or meeting record.
 - Core roles, flows, fields, permissions, and exceptions have initial descriptions.
+- Major unknowns that block structured requirements have been converted into explicit questions.
 - Unknowns are recorded and ready for requirement structuring.

@@ -19,6 +19,7 @@ Skill 不是普通说明文档，而是给 AI Agent 执行某类重复任务时�
 | Skill | 阶段 | 用途 |
 |---|---|---|
 | `run-ai-development-workflow/` | 总控 | 判断项目阶段，调度从启动到复盘的完整 AI 辅助开发流程 |
+| `prepare-stage-handoff/` | 交接闭环 | 生成阶段交接摘要、下一阶段入口判断、缺失项、风险和推荐下一步 |
 | `project-kickoff-governance/` | 项目启动 | 建立角色、AI 使用边界、阶段门禁和度量方式 |
 | `collect-product-context/` | 产品输入 | 收集并结构化业务背景、PRD、功能清单、原型、字段、权限和验收草稿 |
 | `structure-requirements/` | 需求澄清 | 形成澄清问题、用户故事、业务流程图和验收标准 |
@@ -36,3 +37,4 @@ Skill 不是普通说明文档，而是给 AI Agent 执行某类重复任务时�
 3. Skill 变更后，需要同步更新本目录 README。
 4. 开发流程型 Skill 按阶段调用；跨阶段推进时优先使用 `run-ai-development-workflow/`。
 5. 阶段 Skill 只负责“怎么推进”，具体产出仍使用 `02_模板库/` 中的模板文件。
+6. 总控 / 交接类 Skill 负责判断当前阶段、生成交接信息和推荐下一步，不替代阶段 Skill 本身。

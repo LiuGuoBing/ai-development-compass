@@ -16,8 +16,10 @@ description: Turn incomplete product input into structured requirements. Use whe
 2. Prioritize questions as P0, P1, P2. P0 blocks design or coding.
 3. Convert confirmed needs into `T05_模板_用户故事文档.md`.
 4. Draw or update business process with `T07_模板_标准化业务流程图.md`.
-5. Confirm main flow, branch flow, abnormal flow, state change, data change, permission, and audit needs.
-6. Link user stories, process nodes, function points, and acceptance criteria.
+5. Confirm main flow, branch flow, abnormal flow, state change, data change, permission, audit needs, and page states.
+6. Check consistency between PRD, business process, and page interaction description. Record conflicts instead of silently choosing one version.
+7. Link user stories, process nodes, function points, and acceptance criteria.
+8. Do not allow module splitting while P0 clarification questions remain open.
 
 ## Outputs
 
@@ -26,9 +28,11 @@ description: Turn incomplete product input into structured requirements. Use whe
 - Standard business process diagram.
 - Acceptance criteria draft.
 - Requirement traceability relation.
+- Consistency check conclusion for PRD, flow, and page interaction.
 
 ## Exit Criteria
 
 - P0 clarification questions are closed.
 - Core business flow is confirmed by product, development, and test.
+- PRD, flow, and page interaction description have no unresolved major conflict.
 - Acceptance criteria can be used to split minimum modules.
