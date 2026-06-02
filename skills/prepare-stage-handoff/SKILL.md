@@ -15,15 +15,19 @@ description: Prepare a stage handoff summary for an AI-assisted development proj
 
 1. Identify the current phase and its expected exit conditions.
 2. Summarize the current phase conclusion in one concise statement.
-3. Judge whether the phase can close and whether the next phase can start.
-4. List missing inputs that block the next phase.
-5. Record current risks and blockers.
-6. Recommend the next concrete action.
-7. Suggest whether to update `current-state`, `roadmap`, or `handoff` artifacts.
+3. Record validated evidence such as compile, test, run, review, or manual verification results.
+4. List unfinished work that must carry forward.
+5. Judge whether the phase can close and whether the next phase can start.
+6. List missing inputs that block the next phase.
+7. Record current risks and blockers.
+8. Recommend the next concrete action and the reading order for the next session.
+9. Suggest whether to update `current-state`, `roadmap`, or `handoff` artifacts.
 
 ## Outputs
 
 - Stage handoff summary.
+- Validated evidence summary.
+- Unfinished-work list.
 - Next-phase readiness judgment.
 - Missing-input list.
 - Risk and blocker list.

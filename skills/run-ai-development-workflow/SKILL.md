@@ -35,12 +35,16 @@ Use this as the top-level dispatcher for a project. First determine the project'
    - expected outputs and templates
    - phase exit conditions
 5. Produce stage handoff output:
+   - current goal
    - current phase conclusion
+   - validated evidence
+   - unfinished work
    - whether the current phase can close
    - whether the next phase can start
    - current risks and blockers
    - recommended next step
 6. Recommend status artifact updates:
+   - identify the highest-priority entry document for the next session
    - update `current-state` when progress or blockers change
    - update `roadmap` when priorities or phase sequence changes
    - generate or refresh `handoff` when work crosses sessions, people, or tools
@@ -51,6 +55,8 @@ Use this as the top-level dispatcher for a project. First determine the project'
 ## Guardrails
 
 - Do not skip requirement structuring just because coding can start.
+- Do not treat chat history as the only context source; prefer durable artifacts.
 - Treat one minimum module as a business closure across frontend, backend, database, permission, exception, test, and acceptance.
 - Keep AI tasks small enough to review and test.
 - Human review owns final quality; AI output is not automatically accepted.
+- No work is complete without explicit validation evidence.
