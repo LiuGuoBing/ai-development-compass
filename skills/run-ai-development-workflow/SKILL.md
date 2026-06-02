@@ -14,8 +14,8 @@ Use this as the top-level dispatcher for a project. First determine the project'
 | Phase | Use Skill | Main Outputs |
 |---|---|---|
 | Project kickoff | `project-kickoff-governance` | RACI, AI boundary, stage gate |
-| Product context | `collect-product-context` | Business background, PRD, function list |
-| Requirement structuring | `structure-requirements` | Clarification list, user stories, process map |
+| Product context | `collect-product-context` | Business background, PRD first-draft readiness, function list |
+| Requirement structuring | `structure-requirements` | Clarification list, PRD draft and check result, user stories, process map |
 | Minimum module split | `split-minimum-modules` | Full-stack minimum modules |
 | Technical design | `design-technical-solution` | Tech design, API, database, permission |
 | AI task planning | `plan-ai-coding-tasks` | AI coding task list and context package |
@@ -34,6 +34,7 @@ Use this as the top-level dispatcher for a project. First determine the project'
    - actions to execute
    - expected outputs and templates
    - phase exit conditions
+   - if the phase is product context or requirement structuring, state whether the PRD has passed at least one structured quality check
 5. Produce stage handoff output:
    - current goal
    - current phase conclusion
@@ -55,6 +56,7 @@ Use this as the top-level dispatcher for a project. First determine the project'
 ## Guardrails
 
 - Do not skip requirement structuring just because coding can start.
+- Do not let a PRD move into module splitting before at least one structured quality check is complete.
 - Do not treat chat history as the only context source; prefer durable artifacts.
 - Treat one minimum module as a business closure across frontend, backend, database, permission, exception, test, and acceptance.
 - Keep AI tasks small enough to review and test.

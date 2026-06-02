@@ -23,6 +23,7 @@ Skill 不是普通说明文档，而是给 AI Agent 执行某类重复任务时�
 | `project-kickoff-governance/` | 项目启动 | 建立角色、AI 使用边界、阶段门禁和度量方式 |
 | `collect-product-context/` | 产品输入 | 收集并结构化业务背景、PRD、功能清单、原型、字段、权限和验收草稿 |
 | `structure-requirements/` | 需求澄清 | 形成澄清问题、用户故事、业务流程图和验收标准 |
+| `review-prd-quality/` | PRD 质检 | 对 PRD 初稿做完整性、冲突和遗漏项检查，输出修订建议 |
 | `split-minimum-modules/` | 模块拆分 | 按最小业务闭环拆分前端、后端、数据库、权限、异常、测试和验收 |
 | `design-technical-solution/` | 技术方案 | 形成架构、API、数据库、权限、状态、安全和风险设计 |
 | `plan-ai-coding-tasks/` | 开发计划 | 将模块拆成可 Review、可验证的 AI 编码任务 |
