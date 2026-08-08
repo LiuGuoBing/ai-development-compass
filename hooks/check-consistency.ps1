@@ -78,3 +78,28 @@ foreach ($dir in $dirs) {
     Write-Host "Missing: $dir" -ForegroundColor Red
   }
 }
+
+Write-Host "== Check model-neutral public rules =="
+$modelBoundPatterns = @(
+  "你是Claude\s*[0-9]",
+  "你是GPT[- ]?[0-9]",
+  "\[MODE:\s*(RESEARCH|INNOVATE|PLAN|EXECUTE|REVIEW)\]",
+  "思维链",
+  "推理过程"
+)
+$publicRuleFiles = @(
+  ".\05_AI约束规则\common\*.md",
+  ".\05_AI约束规则\java\rules\*.mdc",
+  ".\05_AI约束规则\frontend\rules\*.mdc"
+)
+$modelBoundRefs = Select-String -Path $publicRuleFiles -Pattern $modelBoundPatterns |
+  Where-Object {
+    $_.Line -notmatch "不要求.*思维链|不要求.*推理过程|暴露隐藏思维链|具体模型版本、固定模式声明、思维链"
+  }
+
+if ($modelBoundRefs) {
+  Write-Host "Model-bound or reasoning-exposure rules found:" -ForegroundColor Red
+  $modelBoundRefs
+} else {
+  Write-Host "Public rules are model-neutral." -ForegroundColor Green
+}

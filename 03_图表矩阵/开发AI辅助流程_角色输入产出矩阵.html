@@ -1,704 +1,463 @@
 <!doctype html>
-<html>
+<html lang="zh-CN">
 <head>
-<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'><style type='text/css'>html {overflow-x: initial !important;}</style>
-<style type='text/css'  id="style-base">:root { --bg-color: #ffffff; --text-color: #333333; --select-text-bg-color: #B5D6FC; --select-text-font-color: auto; --monospace: "Lucida Console",Consolas,"Courier",monospace; --title-bar-height: 20px; }
-.mac-os-11 { --title-bar-height: 28px; }
-html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, "Segoe UI Emoji", "SF Pro", sans-serif; -webkit-font-smoothing: antialiased; }
-h1, h2, h3, h4, h5 { white-space: pre-wrap; }
-body { margin: 0px; padding: 0px; height: auto; inset: 0px; font-size: 1rem; line-height: 1.42857; overflow-x: hidden; background: inherit; }
-iframe { margin: auto; }
-a.url { word-break: break-all; }
-a:active, a:hover { outline: 0px; }
-.in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
-#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 36px; }
-#write.first-line-indent p { text-indent: 2em; }
-#write.first-line-indent li p, #write.first-line-indent p *, #write.first-line-indent svg * { text-indent: 0px; }
-#write.first-line-indent li { margin-left: 2em; }
-.for-image #write { padding-left: 8px; padding-right: 8px; }
-body.typora-export { padding-left: 30px; padding-right: 30px; }
-.typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
-.typora-export .task-list-item input { pointer-events: none; }
-@media screen and (max-width: 500px) {
-  body.typora-export { padding-left: 0px; padding-right: 0px; }
-  #write { padding-left: 20px; padding-right: 20px; }
-}
-#write li > figure:last-child { margin-bottom: 0.5rem; }
-#write ol, #write ul { position: relative; }
-img { max-width: 100%; vertical-align: middle; image-orientation: from-image; }
-button, input, select, textarea { color: inherit; font: inherit; }
-input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
-*, ::after, ::before { box-sizing: border-box; }
-#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p, #write pre { width: inherit; position: relative; }
-#write svg h1, #write svg h2, #write svg h3, #write svg h4, #write svg h5, #write svg h6, #write svg p { position: static; }
-svg sub, svg sup { position: static; }
-.nodeLabel p { padding-right: 2px; padding-left: 2px; }
-.typora-export .nodeLabel p { padding-right: 0px; padding-left: 0px; }
-foreignobject { overflow: visible; }
-p { line-height: inherit; }
-h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 4; }
-p { orphans: 4; }
-li p { orphans: 1; }
-h1 { font-size: 2rem; }
-h2 { font-size: 1.8rem; }
-h3 { font-size: 1.6rem; }
-h4 { font-size: 1.4rem; }
-h5 { font-size: 1.2rem; }
-h6 { font-size: 1rem; }
-.md-math-block, .md-rawblock, h1, h2, h3, h4, h5, h6, p { margin-top: 1rem; margin-bottom: 1rem; }
-.hidden { display: none; }
-.md-blockmeta { color: rgb(204, 204, 204); font-weight: 700; font-style: italic; }
-a { cursor: pointer; }
-sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); color: rgb(85, 85, 85); border-radius: 4px; cursor: pointer; }
-sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
-#write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
-figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
-figure > table { margin: 0px; }
-thead, tr { break-inside: avoid; break-after: auto; }
-thead { display: table-header-group; }
-table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
-table.md-table td { min-width: 32px; }
-.CodeMirror-gutters { border-right: 0px; background-color: inherit; }
-.CodeMirror-linenumber { user-select: none; }
-.CodeMirror { text-align: left; }
-.CodeMirror-placeholder { opacity: 0.3; }
-.CodeMirror pre { padding: 0px 4px; }
-.CodeMirror-lines { padding: 0px; }
-div.hr:focus { cursor: none; }
-#write pre { white-space: pre-wrap; }
-#write.fences-no-line-wrapping pre { white-space: pre; }
-#write pre.ty-contain-cm { white-space: normal; }
-.CodeMirror-gutters { margin-right: 4px; }
-.md-fences { font-size: 0.9rem; display: block; break-inside: avoid; text-align: left; overflow: visible; white-space: pre; background: inherit; position: relative !important; }
-.md-fences-adv-panel { width: 100%; margin-top: 10px; text-align: center; padding-top: 0px; padding-bottom: 8px; overflow-x: auto; }
-#write .md-fences.mock-cm { white-space: pre-wrap; }
-.md-fences.md-fences-with-lineno { padding-left: 0px; }
-#write.fences-no-line-wrapping .md-fences.mock-cm { white-space: pre; overflow-x: auto; }
-.md-fences.mock-cm.md-fences-with-lineno { padding-left: 8px; }
-.CodeMirror-line, twitterwidget { break-inside: avoid; }
-svg { break-inside: avoid; }
-.footnotes { opacity: 0.8; font-size: 0.9rem; margin-top: 1em; margin-bottom: 1em; }
-.footnotes + .footnotes { margin-top: 0px; }
-.md-reset { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: 0px 0px; text-decoration: none; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; -webkit-tap-highlight-color: transparent; line-height: normal; font-weight: 400; text-align: left; box-sizing: content-box; direction: ltr; }
-li div { padding-top: 0px; }
-blockquote { margin: 1rem 0px; }
-li .mathjax-block, li p { margin: 0.5rem 0px; }
-li blockquote { margin: 1rem 0px; }
-li { margin: 0px; position: relative; }
-blockquote > :last-child { margin-bottom: 0px; }
-blockquote > :first-child, li > :first-child { margin-top: 0px; }
-.footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
-#write .footnote-line { white-space: pre-wrap; }
-@media print {
-  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; font-variant-ligatures: no-common-ligatures; }
-  #write { margin-top: 0px; border-color: transparent !important; padding-top: 0px !important; padding-bottom: 0px !important; }
-  .typora-export * { -webkit-print-color-adjust: exact; }
-  .typora-export #write { break-after: avoid; }
-  .typora-export #write::after { height: 0px; }
-  .is-mac table { break-inside: avoid; }
-  #write > p:nth-child(1) { margin-top: 0px; }
-  .typora-export-show-outline .typora-export-sidebar { display: none; }
-  figure { overflow-x: visible; }
-}
-.footnote-line { margin-top: 0.714em; font-size: 0.7em; }
-a img, img a { cursor: pointer; }
-pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
-p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
-#write.first-line-indent p > .md-image:only-child:not(.md-img-error) img { left: -2em; position: relative; }
-p > .md-image:only-child { display: inline-block; width: 100%; }
-#write .MathJax_Display { margin: 0.8em 0px 0px; }
-.md-math-block { width: 100%; }
-.md-math-block:not(:empty)::after { display: none; }
-.MathJax_ref { fill: currentcolor; }
-[contenteditable="true"]:active, [contenteditable="true"]:focus, [contenteditable="false"]:active, [contenteditable="false"]:focus { outline: 0px; box-shadow: none; }
-.md-task-list-item { position: relative; list-style-type: none; }
-.task-list-item.md-task-list-item { padding-left: 0px; }
-.md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border: none; }
-.math { font-size: 1rem; }
-.md-toc { min-height: 3.58rem; position: relative; font-size: 0.9rem; border-radius: 10px; }
-.md-toc-content { position: relative; margin-left: 0px; }
-.md-toc-content::after, .md-toc::after { display: none; }
-.md-toc-item { display: block; color: rgb(65, 131, 196); }
-.md-toc-item a { text-decoration: none; }
-.md-toc-inner:hover { text-decoration: underline; }
-.md-toc-inner { display: inline-block; cursor: pointer; }
-.md-toc-h1 .md-toc-inner { margin-left: 0px; font-weight: 700; }
-.md-toc-h2 .md-toc-inner { margin-left: 2em; }
-.md-toc-h3 .md-toc-inner { margin-left: 4em; }
-.md-toc-h4 .md-toc-inner { margin-left: 6em; }
-.md-toc-h5 .md-toc-inner { margin-left: 8em; }
-.md-toc-h6 .md-toc-inner { margin-left: 10em; }
-@media screen and (max-width: 48em) {
-  .md-toc-h3 .md-toc-inner { margin-left: 3.5em; }
-  .md-toc-h4 .md-toc-inner { margin-left: 5em; }
-  .md-toc-h5 .md-toc-inner { margin-left: 6.5em; }
-  .md-toc-h6 .md-toc-inner { margin-left: 8em; }
-}
-a.md-toc-inner { font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; }
-.footnote-line a:not(.reversefootnote) { color: inherit; }
-.reversefootnote { font-family: ui-monospace, sans-serif; }
-.md-attr { display: none; }
-.md-fn-count::after { content: "."; }
-code, pre, samp, tt { font-family: var(--monospace); }
-kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 39, 41); background: rgb(255, 255, 255); border: 1px solid rgb(173, 179, 185); border-radius: 3px; box-shadow: rgba(12, 13, 14, 0.2) 0px 1px 0px, rgb(255, 255, 255) 0px 0px 0px 2px inset; white-space: nowrap; vertical-align: middle; }
-.md-comment { color: rgb(162, 127, 3); opacity: 0.6; font-family: var(--monospace); }
-code { text-align: left; vertical-align: initial; }
-a.md-print-anchor { white-space: pre !important; border-width: initial !important; border-style: none !important; border-color: initial !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
-.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
-.md-diagram-panel > svg { max-width: 100%; }
-[lang="flow"] svg, [lang="mermaid"] svg { max-width: 100%; height: auto; }
-[lang="mermaid"] .node text { font-size: 1rem; }
-table tr th { border-bottom: 0px; }
-video { max-width: 100%; display: block; margin: 0px auto; }
-iframe { max-width: 100%; width: 100%; border: none; }
-.highlight td, .highlight tr { border: 0px; }
-mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
-.md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
-.md-expand mark .md-meta { opacity: 0.3 !important; }
-mark .md-meta { color: rgb(0, 0, 0); }
-@media print {
-  .typora-export h1, .typora-export h2, .typora-export h3, .typora-export h4, .typora-export h5, .typora-export h6 { break-inside: avoid; }
-}
-.md-diagram-panel .messageText { stroke: none !important; }
-.md-diagram-panel .start-state { fill: var(--node-fill); }
-.md-diagram-panel .edgeLabel rect { opacity: 1 !important; }
-.md-fences.md-fences-math { font-size: 1em; }
-.md-fences-advanced:not(.md-focus) { padding: 0px; white-space: nowrap; border: 0px; }
-.md-fences-advanced:not(.md-focus) { background: inherit; }
-.mermaid-svg { margin: auto; }
-.typora-export-show-outline .typora-export-content { max-width: 1440px; margin: auto; display: flex; flex-direction: row; }
-.typora-export-sidebar { width: 300px; font-size: 0.8rem; margin-top: 80px; margin-right: 18px; }
-.typora-export-show-outline #write { --webkit-flex: 2; flex: 2 1 0%; }
-.typora-export-sidebar .outline-content { position: fixed; top: 0px; max-height: 100%; overflow: hidden auto; padding-bottom: 30px; padding-top: 60px; width: 300px; }
-@media screen and (max-width: 1024px) {
-  .typora-export-sidebar, .typora-export-sidebar .outline-content { width: 240px; }
-}
-@media screen and (max-width: 800px) {
-  .typora-export-sidebar { display: none; }
-}
-.outline-content li, .outline-content ul { margin-left: 0px; margin-right: 0px; padding-left: 0px; padding-right: 0px; list-style: none; overflow-wrap: anywhere; }
-.outline-content ul { margin-top: 0px; margin-bottom: 0px; }
-.outline-content strong { font-weight: 400; }
-.outline-expander { width: 1rem; height: 1.42857rem; position: relative; display: table-cell; vertical-align: middle; cursor: pointer; padding-left: 4px; }
-.outline-expander::before { content: ""; position: relative; font-family: Ionicons; display: inline-block; font-size: 8px; vertical-align: middle; }
-.outline-item { padding-top: 3px; padding-bottom: 3px; cursor: pointer; }
-.outline-expander:hover::before { content: ""; }
-.outline-h1 > .outline-item { padding-left: 0px; }
-.outline-h2 > .outline-item { padding-left: 1em; }
-.outline-h3 > .outline-item { padding-left: 2em; }
-.outline-h4 > .outline-item { padding-left: 3em; }
-.outline-h5 > .outline-item { padding-left: 4em; }
-.outline-h6 > .outline-item { padding-left: 5em; }
-.outline-label { cursor: pointer; display: table-cell; vertical-align: middle; text-decoration: none; color: inherit; }
-.outline-label:hover { text-decoration: underline; }
-.outline-item:hover { border-color: rgb(245, 245, 245); background-color: var(--item-hover-bg-color); }
-.outline-item:hover { margin-left: -28px; margin-right: -28px; border-left: 28px solid transparent; border-right: 28px solid transparent; }
-.outline-item-single .outline-expander::before, .outline-item-single .outline-expander:hover::before { display: none; }
-.outline-item-open > .outline-item > .outline-expander::before { content: ""; }
-.outline-children { display: none; }
-.info-panel-tab-wrapper { display: none; }
-.outline-item-open > .outline-children { display: block; }
-.typora-export .outline-item { padding-top: 1px; padding-bottom: 1px; }
-.typora-export .outline-item:hover { margin-right: -8px; border-right: 8px solid transparent; }
-.typora-export .outline-expander::before { content: "+"; font-family: inherit; top: -1px; }
-.typora-export .outline-expander:hover::before, .typora-export .outline-item-open > .outline-item > .outline-expander::before { content: "−"; }
-.typora-export-collapse-outline .outline-children { display: none; }
-.typora-export-collapse-outline .outline-item-open > .outline-children, .typora-export-no-collapse-outline .outline-children { display: block; }
-.typora-export-no-collapse-outline .outline-expander::before { content: "" !important; }
-.typora-export-show-outline .outline-item-active > .outline-item .outline-label { font-weight: 700; }
-.md-inline-math-container mjx-container { zoom: 0.95; }
-mjx-container { break-inside: avoid; }
-.md-alert.md-alert-note { border-left-color: rgb(9, 105, 218); }
-.md-alert.md-alert-important { border-left-color: rgb(130, 80, 223); }
-.md-alert.md-alert-warning { border-left-color: rgb(154, 103, 0); }
-.md-alert.md-alert-tip { border-left-color: rgb(31, 136, 61); }
-.md-alert.md-alert-caution { border-left-color: rgb(207, 34, 46); }
-.md-alert { padding: 0px 1em; margin-bottom: 16px; color: inherit; border-left: 0.25em solid rgb(0, 0, 0); }
-.md-alert-text-note { color: rgb(9, 105, 218); }
-.md-alert-text-important { color: rgb(130, 80, 223); }
-.md-alert-text-warning { color: rgb(154, 103, 0); }
-.md-alert-text-tip { color: rgb(31, 136, 61); }
-.md-alert-text-caution { color: rgb(207, 34, 46); }
-.md-alert-text { font-size: 0.9rem; font-weight: 700; }
-.md-alert-text svg { fill: currentcolor; position: relative; top: 0.125em; margin-right: 1ch; overflow: visible; }
-.md-alert-text-container::after { content: attr(data-text); text-transform: capitalize; pointer-events: none; margin-right: 1ch; }
-
-</style>
-<style type='text/css'  id="style-codemirror">.CodeMirror { height: auto; }
-.CodeMirror.cm-s-inner { background: inherit; }
-.CodeMirror-scroll { overflow: auto hidden; z-index: 3; }
-.CodeMirror-gutter-filler, .CodeMirror-scrollbar-filler { background-color: rgb(255, 255, 255); }
-.CodeMirror-gutters { border-right: 1px solid rgb(221, 221, 221); background: inherit; white-space: nowrap; }
-.CodeMirror-linenumber { padding: 0px 3px 0px 5px; text-align: right; color: rgb(153, 153, 153); }
-.cm-s-inner .cm-keyword { color: rgb(119, 0, 136); }
-.cm-s-inner .cm-atom, .cm-s-inner.cm-atom { color: rgb(34, 17, 153); }
-.cm-s-inner .cm-number { color: rgb(17, 102, 68); }
-.cm-s-inner .cm-def { color: rgb(0, 0, 255); }
-.cm-s-inner .cm-variable { color: rgb(0, 0, 0); }
-.cm-s-inner .cm-variable-2 { color: rgb(0, 85, 170); }
-.cm-s-inner .cm-variable-3 { color: rgb(0, 136, 85); }
-.cm-s-inner .cm-string { color: rgb(170, 17, 17); }
-.cm-s-inner .cm-property { color: rgb(0, 0, 0); }
-.cm-s-inner .cm-operator { color: rgb(152, 26, 26); }
-.cm-s-inner .cm-comment, .cm-s-inner.cm-comment { color: rgb(170, 85, 0); }
-.cm-s-inner .cm-string-2 { color: rgb(255, 85, 0); }
-.cm-s-inner .cm-meta { color: rgb(85, 85, 85); }
-.cm-s-inner .cm-qualifier { color: rgb(85, 85, 85); }
-.cm-s-inner .cm-builtin { color: rgb(51, 0, 170); }
-.cm-s-inner .cm-bracket { color: rgb(153, 153, 119); }
-.cm-s-inner .cm-tag { color: rgb(17, 119, 0); }
-.cm-s-inner .cm-attribute { color: rgb(0, 0, 204); }
-.cm-s-inner .cm-header, .cm-s-inner.cm-header { color: rgb(0, 0, 255); }
-.cm-s-inner .cm-quote, .cm-s-inner.cm-quote { color: rgb(0, 153, 0); }
-.cm-s-inner .cm-hr, .cm-s-inner.cm-hr { color: rgb(153, 153, 153); }
-.cm-s-inner .cm-link, .cm-s-inner.cm-link { color: rgb(0, 0, 204); }
-.cm-negative { color: rgb(221, 68, 68); }
-.cm-positive { color: rgb(34, 153, 34); }
-.cm-header, .cm-strong { font-weight: 700; }
-.cm-del { text-decoration: line-through; }
-.cm-em { font-style: italic; }
-.cm-link { text-decoration: underline; }
-.cm-error { color: red; }
-.cm-invalidchar { color: red; }
-.cm-constant { color: rgb(38, 139, 210); }
-.cm-defined { color: rgb(181, 137, 0); }
-div.CodeMirror span.CodeMirror-matchingbracket { color: rgb(0, 255, 0); }
-div.CodeMirror span.CodeMirror-nonmatchingbracket { color: rgb(255, 34, 34); }
-.cm-s-inner .CodeMirror-activeline-background { background: inherit; }
-.CodeMirror { position: relative; overflow: hidden; }
-.CodeMirror-scroll { height: 100%; outline: 0px; position: relative; box-sizing: content-box; background: inherit; }
-.CodeMirror-sizer { position: relative; }
-.CodeMirror-gutter-filler, .CodeMirror-hscrollbar, .CodeMirror-scrollbar-filler, .CodeMirror-vscrollbar { position: absolute; z-index: 6; display: none; outline: 0px; }
-.CodeMirror-vscrollbar { right: 0px; top: 0px; overflow: hidden; }
-.CodeMirror-hscrollbar { bottom: 0px; left: 0px; overflow: auto hidden; }
-.CodeMirror-scrollbar-filler { right: 0px; bottom: 0px; }
-.CodeMirror-gutter-filler { left: 0px; bottom: 0px; }
-.CodeMirror-gutters { position: absolute; left: 0px; top: 0px; padding-bottom: 10px; z-index: 3; overflow-y: hidden; }
-.CodeMirror-gutter { white-space: normal; height: 100%; box-sizing: content-box; padding-bottom: 30px; margin-bottom: -32px; display: inline-block; }
-.CodeMirror-gutter-wrapper { position: absolute; z-index: 4; background: 0px 0px !important; border: none !important; }
-.CodeMirror-gutter-background { position: absolute; top: 0px; bottom: 0px; z-index: 4; }
-.CodeMirror-gutter-elt { position: absolute; cursor: default; z-index: 4; }
-.CodeMirror-lines { cursor: text; }
-.CodeMirror pre { border-radius: 0px; border-width: 0px; background: 0px 0px; font-family: inherit; font-size: inherit; margin: 0px; white-space: pre; overflow-wrap: normal; color: inherit; z-index: 2; position: relative; overflow: visible; }
-.CodeMirror-wrap pre { overflow-wrap: break-word; white-space: pre-wrap; word-break: normal; }
-.CodeMirror-code pre { border-right: 30px solid transparent; width: fit-content; }
-.CodeMirror-wrap .CodeMirror-code pre { border-right: none; width: auto; }
-.CodeMirror-linebackground { position: absolute; inset: 0px; z-index: 0; }
-.CodeMirror-linewidget { position: relative; z-index: 2; overflow: auto; }
-.CodeMirror-wrap .CodeMirror-scroll { overflow-x: hidden; }
-.CodeMirror-measure { position: absolute; width: 100%; height: 0px; overflow: hidden; visibility: hidden; }
-.CodeMirror-measure pre { position: static; }
-.CodeMirror div.CodeMirror-cursor { position: absolute; visibility: hidden; border-right: none; width: 0px; }
-.CodeMirror div.CodeMirror-cursor { visibility: hidden; }
-.CodeMirror-focused div.CodeMirror-cursor { visibility: inherit; }
-.cm-searching { background: rgba(255, 255, 0, 0.4); }
-span.cm-underlined { text-decoration: underline; }
-span.cm-strikethrough { text-decoration: line-through; }
-.cm-tw-syntaxerror { color: rgb(255, 255, 255); background-color: rgb(153, 0, 0); }
-.cm-tw-deleted { text-decoration: line-through; }
-.cm-tw-header5 { font-weight: 700; }
-.cm-tw-listitem:first-child { padding-left: 10px; }
-.cm-tw-box { border-style: solid; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-color: inherit; border-top-width: 0px !important; }
-.cm-tw-underline { text-decoration: underline; }
-@media print {
-  .CodeMirror div.CodeMirror-cursor { visibility: hidden; }
-}
-
-</style>
-<link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Open+Sans:400italic,700italic,700,400&amp;subset=latin,latin-ext' type='text/css' />
-<style type='text/css'  id="style-theme_css">:root {
-    --side-bar-bg-color: #fafafa;
-    --control-text-color: #777;
-}
-
-@include-when-export url(https://fonts.googleapis.com/css?family=Open+Sans:400italic,700italic,700,400&subset=latin,latin-ext);
-
-/* open-sans-regular - latin-ext_latin */
-  /* open-sans-italic - latin-ext_latin */
-    /* open-sans-700 - latin-ext_latin */
-    /* open-sans-700italic - latin-ext_latin */
-  html {
-    font-size: 16px;
-    -webkit-font-smoothing: antialiased;
-}
-
-body {
-    font-family: "Open Sans","Clear Sans", "Helvetica Neue", Helvetica, Arial, 'Segoe UI Emoji', 'SF Pro', sans-serif;
-    color: rgb(51, 51, 51);
-    line-height: 1.6;
-}
-
-#write {
-    max-width: 860px;
-  	margin: 0 auto;
-  	padding: 30px;
-    padding-bottom: 100px;
-}
-
-@media only screen and (min-width: 1400px) {
-	#write {
-		max-width: 1024px;
-	}
-}
-
-@media only screen and (min-width: 1800px) {
-	#write {
-		max-width: 1200px;
-	}
-}
-
-#write > ul:first-child,
-#write > ol:first-child{
-    margin-top: 30px;
-}
-
-a {
-    color: #4183C4;
-}
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-    position: relative;
-    margin-top: 1rem;
-    margin-bottom: 1rem;
-    font-weight: bold;
-    line-height: 1.4;
-    cursor: text;
-}
-h1:hover a.anchor,
-h2:hover a.anchor,
-h3:hover a.anchor,
-h4:hover a.anchor,
-h5:hover a.anchor,
-h6:hover a.anchor {
-    text-decoration: none;
-}
-h1 tt,
-h1 code {
-    font-size: inherit;
-}
-h2 tt,
-h2 code {
-    font-size: inherit;
-}
-h3 tt,
-h3 code {
-    font-size: inherit;
-}
-h4 tt,
-h4 code {
-    font-size: inherit;
-}
-h5 tt,
-h5 code {
-    font-size: inherit;
-}
-h6 tt,
-h6 code {
-    font-size: inherit;
-}
-h1 {
-    font-size: 2.25em;
-    line-height: 1.2;
-    border-bottom: 1px solid #eee;
-}
-h2 {
-    font-size: 1.75em;
-    line-height: 1.225;
-    border-bottom: 1px solid #eee;
-}
-
-/*@media print {
-    .typora-export h1,
-    .typora-export h2 {
-        border-bottom: none;
-        padding-bottom: initial;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>开发 AI 辅助流程：角色输入产出矩阵</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #213547;
+      --muted: #5f6f81;
+      --border: #d7deea;
+      --stage: #44546a;
+      --input: #dff3e8;
+      --pm: #ffe1e1;
+      --design: #ffecc2;
+      --dev: #dff0ff;
+      --qa: #e8e2ff;
+      --output: #f9e0ff;
     }
 
-    .typora-export h1::after,
-    .typora-export h2::after {
-        content: "";
-        display: block;
-        height: 100px;
-        margin-top: -96px;
-        border-top: 1px solid #eee;
+    * {
+      box-sizing: border-box;
     }
-}*/
 
-h3 {
-    font-size: 1.5em;
-    line-height: 1.43;
-}
-h4 {
-    font-size: 1.25em;
-}
-h5 {
-    font-size: 1em;
-}
-h6 {
-   font-size: 1em;
-    color: #777;
-}
-p,
-blockquote,
-ul,
-ol,
-dl,
-table{
-    margin: 0.8em 0;
-}
-li>ol,
-li>ul {
-    margin: 0 0;
-}
-hr {
-    height: 2px;
-    padding: 0;
-    margin: 16px 0;
-    background-color: #e7e7e7;
-    border: 0 none;
-    overflow: hidden;
-    box-sizing: content-box;
-}
-
-li p.first {
-    display: inline-block;
-}
-ul,
-ol {
-    padding-left: 30px;
-}
-ul:first-child,
-ol:first-child {
-    margin-top: 0;
-}
-ul:last-child,
-ol:last-child {
-    margin-bottom: 0;
-}
-blockquote {
-    border-left: 4px solid #dfe2e5;
-    padding: 0 15px;
-    color: #777777;
-}
-blockquote blockquote {
-    padding-right: 0;
-}
-table {
-    padding: 0;
-    word-break: initial;
-}
-table tr {
-    border: 1px solid #dfe2e5;
-    margin: 0;
-    padding: 0;
-}
-table tr:nth-child(2n),
-thead {
-    background-color: #f8f8f8;
-}
-table th {
-    font-weight: bold;
-    border: 1px solid #dfe2e5;
-    border-bottom: 0;
-    margin: 0;
-    padding: 6px 13px;
-}
-table td {
-    border: 1px solid #dfe2e5;
-    margin: 0;
-    padding: 6px 13px;
-}
-table th:first-child,
-table td:first-child {
-    margin-top: 0;
-}
-table th:last-child,
-table td:last-child {
-    margin-bottom: 0;
-}
-
-.CodeMirror-lines {
-    padding-left: 4px;
-}
-
-.code-tooltip {
-    box-shadow: 0 1px 1px 0 rgba(0,28,36,.3);
-    border-top: 1px solid #eef2f2;
-}
-
-.md-fences,
-code,
-tt {
-    border: 1px solid #e7eaed;
-    background-color: #f8f8f8;
-    border-radius: 3px;
-    padding: 0;
-    padding: 2px 4px 0px 4px;
-    font-size: 0.9em;
-}
-
-code {
-    background-color: #f3f4f4;
-    padding: 0 2px 0 2px;
-}
-
-.md-fences {
-    margin-bottom: 15px;
-    margin-top: 15px;
-    padding-top: 8px;
-    padding-bottom: 6px;
-}
-
-
-.md-task-list-item > input {
-  margin-left: -1.3em;
-}
-
-@media print {
-    html {
-        font-size: 13px;
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #eef3f8 0%, #f8fafc 100%);
+      color: var(--text);
+      line-height: 1.6;
     }
-    pre {
-        page-break-inside: avoid;
-        word-wrap: break-word;
+
+    .page {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 32px 24px 56px;
     }
-}
 
-.md-fences {
-	background-color: #f8f8f8;
-}
-#write pre.md-meta-block {
-	padding: 1rem;
-    font-size: 85%;
-    line-height: 1.45;
-    background-color: #f7f7f7;
-    border: 0;
-    border-radius: 3px;
-    color: #777777;
-    margin-top: 0 !important;
-}
+    h1 {
+      margin: 0 0 12px;
+      font-size: 34px;
+    }
 
-.mathjax-block>.code-tooltip {
-	bottom: .375rem;
-}
+    h2 {
+      margin: 32px 0 12px;
+      font-size: 24px;
+    }
 
-.md-mathjax-midline {
-    background: #fafafa;
-}
+    p, li {
+      color: var(--muted);
+    }
 
-#write>h3.md-focus:before{
-	left: -1.5625rem;
-	top: .375rem;
-}
-#write>h4.md-focus:before{
-	left: -1.5625rem;
-	top: .285714286rem;
-}
-#write>h5.md-focus:before{
-	left: -1.5625rem;
-	top: .285714286rem;
-}
-#write>h6.md-focus:before{
-	left: -1.5625rem;
-	top: .285714286rem;
-}
-.md-image>.md-meta {
-    /*border: 1px solid #ddd;*/
-    border-radius: 3px;
-    padding: 2px 0px 0px 4px;
-    font-size: 0.9em;
-    color: inherit;
-}
+    .intro {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: 0 12px 32px rgba(44, 62, 80, 0.08);
+    }
 
-.md-tag {
-    color: #a7a7a7;
-    opacity: 1;
-}
+    .preview {
+      margin-top: 18px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--card);
+      box-shadow: 0 16px 36px rgba(44, 62, 80, 0.09);
+    }
 
-.md-toc { 
-    margin-top:20px;
-    padding-bottom:20px;
-}
+    .preview img {
+      width: 100%;
+      display: block;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+    }
 
-.sidebar-tabs {
-    border-bottom: none;
-}
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
 
-#typora-quick-open {
-    border: 1px solid #ddd;
-    background-color: #f8f8f8;
-}
+    .chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+    }
 
-#typora-quick-open-item {
-    background-color: #FAFAFA;
-    border-color: #FEFEFE #e5e5e5 #e5e5e5 #eee;
-    border-style: solid;
-    border-width: 1px;
-}
+    .table-wrap {
+      margin-top: 16px;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--card);
+      box-shadow: 0 16px 36px rgba(44, 62, 80, 0.09);
+    }
 
-/** focus mode */
-.on-focus-mode blockquote {
-    border-left-color: rgba(85, 85, 85, 0.12);
-}
+    table {
+      width: 100%;
+      min-width: 1380px;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
 
-header, .context-menu, .megamenu-content, footer{
-    font-family: "Segoe UI", "Arial", sans-serif;
-}
+    th, td {
+      padding: 16px 14px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 14px;
+    }
 
-.file-node-content:hover .file-node-icon,
-.file-node-content:hover .file-node-open-state{
-    visibility: visible;
-}
+    th:last-child, td:last-child {
+      border-right: 0;
+    }
 
-.mac-seamless-mode #typora-sidebar {
-    background-color: #fafafa;
-    background-color: var(--side-bar-bg-color);
-}
+    tr:last-child td {
+      border-bottom: 0;
+    }
 
-.mac-os #write{
-    caret-color: AccentColor;
-}
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      text-align: left;
+      font-size: 15px;
+      color: #17212b;
+    }
 
-.md-lang {
-    color: #b4654d;
-}
+    .col-stage {
+      width: 140px;
+      background: var(--stage);
+      color: #fff;
+      font-weight: 700;
+    }
 
-/*.html-for-mac {
-    --item-hover-bg-color: #E6F0FE;
-}*/
+    .col-input {
+      width: 220px;
+      background: var(--input);
+    }
 
-#md-notification .btn {
-    border: 0;
-}
+    .col-pm {
+      width: 250px;
+      background: var(--pm);
+    }
 
-.dropdown-menu .divider {
-    border-color: #e5e5e5;
-    opacity: 0.4;
-}
+    .col-design {
+      width: 230px;
+      background: var(--design);
+    }
 
-.ty-preferences .window-content {
-    background-color: #fafafa;
-}
+    .col-dev {
+      width: 260px;
+      background: var(--dev);
+    }
 
-.ty-preferences .nav-group-item.active {
-    color: white;
-    background: #999;
-}
+    .col-qa {
+      width: 240px;
+      background: var(--qa);
+    }
 
-.menu-item-container a.menu-style-btn {
-    background-color: #f5f8fa;
-    background-image: linear-gradient( 180deg , hsla(0, 0%, 100%, 0.8), hsla(0, 0%, 100%, 0)); 
-}
-</style>
-<style type='text/css'  id="style-lp">ol, ul {padding-left: 40px}</style>
+    .col-output {
+      width: 260px;
+      background: var(--output);
+    }
 
-<title>开发AI辅助流程_角色输入产出矩阵</title>
+    .stage-cell {
+      background: #5a6c84;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .cell-title {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 700;
+      color: #1f2f3d;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .note {
+      margin-top: 24px;
+      padding: 16px 18px;
+      border-left: 4px solid #7a8da8;
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .page {
+        padding: 20px 12px 40px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      h2 {
+        font-size: 21px;
+      }
+    }
+  </style>
 </head>
-<body class='typora-export os-windows'><div class='typora-export-content'>
-<div id='write'  class=''><h1 id='开发-ai-辅助流程角色输入产出矩阵'><span>开发 AI 辅助流程：角色输入产出矩阵</span></h1><h2 id='1-使用说明'><span>1. 使用说明</span></h2><p><span>本文档用于填充“开发 AI 辅助流程”表格，按角色和阶段说明每个环节的输入、AI 辅助动作、产出和确认点。</span></p><p><span>表格横向按阶段划分：</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang="text"><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang="text"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">需求 → UI → 开发 → 测试</span></pre></div></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 23px;"></div><div class="CodeMirror-gutters" style="display: none; height: 23px;"></div></div></div></pre><p><span>纵向按角色划分：</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang="text"><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang="text"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">产品经理 → 设计师 → 开发工程师 → 测试工程师</span></pre></div></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 23px;"></div><div class="CodeMirror-gutters" style="display: none; height: 23px;"></div></div></div></pre><p><span>建议每个格子采用统一结构，并在产出后标记对应模板编号：</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang="text"><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang="text"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">输入：</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">AI 辅助：</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">产出：产出名称（Txx）</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">确认：</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 92px;"></div><div class="CodeMirror-gutters" style="display: none; height: 92px;"></div></div></div></pre><h2 id='2-角色输入产出矩阵'><span>2. 角色输入产出矩阵</span></h2><figure class='table-figure'><table><thead><tr><th><span>角色 / 阶段</span></th><th><span>需求</span></th><th><span>UI</span></th><th><span>开发</span></th><th><span>测试</span></th></tr></thead><tbody><tr><td><span>产品经理</span></td><td><span>输入：业务背景、客户诉求、会议纪要、竞品参考、初步功能想法。</span><br><br><span>AI 辅助：整理需求、识别缺口、生成澄清问题、补充用户故事、生成验收标准草稿。</span><br><br><span>产出：业务背景与目标（T01）、PRD 草稿（T02）、功能清单（T03）、需求澄清问题清单（T04）、用户故事（T05）、验收标准草稿（T05/T19）。</span><br><br><span>确认：需求范围、优先级、业务规则、核心验收标准。</span></td><td><span>输入：已确认用户故事、业务流程、页面目标、角色权限、字段说明。</span><br><br><span>AI 辅助：生成页面信息架构、页面状态清单、交互说明、异常提示文案。</span><br><br><span>产出：页面需求说明（T06）、字段展示规则（T06）、交互规则（T06）、空状态/异常状态说明（T06）。</span><br><br><span>确认：页面是否满足业务目标，关键操作路径是否正确。</span></td><td><span>输入：已确认需求、模块拆分、验收标准、接口期望、权限规则。</span><br><br><span>AI 辅助：解释业务规则、补充边界条件、协助拆分最小功能模块。</span><br><br><span>产出：最小功能模块拆分（T08）、业务规则说明（T02）、开发答疑记录（T04）、需求变更记录（T09）。</span><br><br><span>确认：开发实现是否偏离需求，变更是否可接受。</span></td><td><span>输入：验收标准、用户故事、业务流程、历史缺陷、业务方反馈。</span><br><br><span>AI 辅助：补充验收场景、生成 UAT 检查项、归纳缺陷影响。</span><br><br><span>产出：验收清单（T19）、业务验收记录（T19）、需求问题回收记录（T04）。</span><br><br><span>确认：功能是否满足业务目标，是否允许上线。</span></td></tr><tr><td><span>设计师</span></td><td><span>输入：PRD、用户故事、业务流程、角色、页面目标、品牌/设计规范。</span><br><br><span>AI 辅助：提取页面结构、识别关键路径、生成低保真布局建议。</span><br><br><span>产出：页面结构草案（T06）、交互流程草案（T07）、设计问题清单（T04）。</span><br><br><span>确认：页面范围、用户路径、设计依赖是否清楚。</span></td><td><span>输入：页面结构、设计规范、组件库、交互规则、状态说明。</span><br><br><span>AI 辅助：生成组件状态清单、交互文案、异常状态、响应式检查项。</span><br><br><span>产出：原型图/设计图说明（T06）、组件状态说明（T06）、交互说明（T06）、标注文档（T06）。</span><br><br><span>确认：设计稿、交互、状态、组件复用方式。</span></td><td><span>输入：设计稿、标注、组件状态、交互说明。</span><br><br><span>AI 辅助：生成前端实现说明、组件拆分建议、样式注意事项。</span><br><br><span>产出：前端页面结构说明（T06）、组件拆分建议（T08）、设计还原检查点（T10）。</span><br><br><span>确认：开发实现是否符合设计和交互。</span></td><td><span>输入：测试版本、设计稿、交互说明、组件状态清单。</span><br><br><span>AI 辅助：生成 UI 走查清单、视觉还原检查项、兼容性检查项。</span><br><br><span>产出：UI 走查记录（T10）、设计还原问题清单（T10）、交互问题清单（T10）。</span><br><br><span>确认：视觉、交互、状态展示是否可接受。</span></td></tr><tr><td><span>开发工程师</span></td><td><span>输入：PRD、用户故事、业务流程、字段权限、验收标准、设计稿。</span><br><br><span>AI 辅助：识别技术疑问、补充边界条件、辅助设计最小功能模块。</span><br><br><span>产出：技术问题清单（T04）、需求澄清反馈（T04）、模块拆分建议（T08）。</span><br><br><span>确认：需求是否具备技术设计条件。</span></td><td><span>输入：设计稿、交互说明、组件规范、字段规则、接口预期。</span><br><br><span>AI 辅助：拆分前端组件、生成页面状态管理建议、识别接口依赖。</span><br><br><span>产出：前端组件拆分（T08）、页面路由说明（T06）、接口依赖清单（T12）。</span><br><br><span>确认：UI 是否可实现，缺失状态是否补齐。</span></td><td><span>输入：技术方案、数据库设计、API 文档、AI 编码任务清单、代码上下文。</span><br><br><span>AI 辅助：生成代码、单测、接口实现、数据迁移草案、代码解释、Bug 修复建议。</span><br><br><span>产出：技术方案（T11）、接口实现/API 文档（T12）、数据库迁移/数据库设计（T13）、AI 编码任务清单（T14）、AI 代码 Review 清单（T15）、代码变更记录（T00）。</span><br><br><span>确认：构建通过、测试通过、人工 Review 通过。</span></td><td><span>输入：提测版本、接口文档、测试用例、缺陷记录。</span><br><br><span>AI 辅助：分析缺陷原因、生成修复方案、补充回归测试建议。</span><br><br><span>产出：缺陷修复记录（T18）、回归影响说明（T18）、联调记录（T16）、修复验证说明（T18）。</span><br><br><span>确认：缺陷关闭，回归范围确认。</span></td></tr><tr><td><span>测试工程师</span></td><td><span>输入：PRD、用户故事、业务流程、验收标准、权限规则。</span><br><br><span>AI 辅助：生成测试点、识别异常和边界、补充权限场景。</span><br><br><span>产出：测试点清单（T17）、测试疑问清单（T04）、验收标准补充建议（T05/T19）。</span><br><br><span>确认：需求是否可测，验收标准是否明确。</span></td><td><span>输入：原型、设计图、交互说明、页面状态清单。</span><br><br><span>AI 辅助：生成 UI 测试点、兼容性测试点、异常状态测试点。</span><br><br><span>产出：UI 测试清单（T10/T17）、交互测试清单（T17）、兼容性测试清单（T10/T17）。</span><br><br><span>确认：页面状态是否覆盖完整。</span></td><td><span>输入：技术方案、API 文档、数据库设计、开发任务清单。</span><br><br><span>AI 辅助：生成接口测试用例、数据校验用例、安全测试点、自动化脚本草案。</span><br><br><span>产出：测试计划（T17）、测试用例（T17）、接口测试集合（T17）、自动化测试计划（T17）。</span><br><br><span>确认：测试范围、测试数据、测试环境准备完成。</span></td><td><span>输入：提测版本、测试用例、测试数据、验收标准。</span><br><br><span>AI 辅助：辅助执行结果分析、生成缺陷描述、补充回归清单、归纳测试报告。</span><br><br><span>产出：缺陷记录（T18）、回归测试清单（T18）、测试报告（T19）、验收报告（T19）。</span><br><br><span>确认：P0/P1 缺陷关闭，核心流程通过，具备上线条件。</span></td></tr></tbody></table></figure><h2 id='3-简化填表版'><span>3. 简化填表版</span></h2><p><span>如果需要放到图片中的大表格里，可以使用以下精简版本。</span></p><figure class='table-figure'><table><thead><tr><th><span>角色 / 阶段</span></th><th><span>需求</span></th><th><span>UI</span></th><th><span>开发</span></th><th><span>测试</span></th></tr></thead><tbody><tr><td><span>产品经理</span></td><td><span>输入：业务背景、客户诉求、会议纪要。</span><br><span>产出：PRD（T02）、功能清单（T03）、用户故事（T05）、验收标准（T05/T19）。</span></td><td><span>输入：用户故事、流程、字段、权限。</span><br><span>产出：页面需求（T06）、交互规则（T06）、状态说明（T06）。</span></td><td><span>输入：需求、验收标准、模块拆分。</span><br><span>产出：业务规则确认（T02）、需求变更记录（T09）。</span></td><td><span>输入：验收标准、业务流程。</span><br><span>产出：业务验收清单（T19）、验收结论（T19）。</span></td></tr><tr><td><span>设计师</span></td><td><span>输入：PRD、流程、角色、页面目标。</span><br><span>产出：页面结构（T06）、设计问题清单（T04）。</span></td><td><span>输入：页面需求、设计规范、组件库。</span><br><span>产出：原型/设计图说明（T06）、交互说明（T06）、组件状态（T06）。</span></td><td><span>输入：设计稿、标注、交互说明。</span><br><span>产出：组件拆分建议（T08）、设计还原检查点（T10）。</span></td><td><span>输入：测试版本、设计稿。</span><br><span>产出：UI 走查记录（T10）、视觉还原问题（T10）。</span></td></tr><tr><td><span>开发工程师</span></td><td><span>输入：PRD、用户故事、字段权限。</span><br><span>产出：技术疑问（T04）、模块拆分建议（T08）。</span></td><td><span>输入：设计稿、交互、接口预期。</span><br><span>产出：组件拆分（T08）、接口依赖清单（T12）。</span></td><td><span>输入：技术方案、API、数据库、AI 任务。</span><br><span>产出：代码、单测、接口（T12）、迁移（T13）、Review 记录（T15）。</span></td><td><span>输入：缺陷记录、测试反馈。</span><br><span>产出：缺陷修复（T18）、联调记录（T16）、回归说明（T18）。</span></td></tr><tr><td><span>测试工程师</span></td><td><span>输入：PRD、用户故事、验收标准。</span><br><span>产出：测试点（T17）、测试疑问（T04）、补充验收建议（T05/T19）。</span></td><td><span>输入：原型、设计、交互说明。</span><br><span>产出：UI 测试点（T10/T17）、兼容性测试点（T10/T17）。</span></td><td><span>输入：技术方案、API、数据库。</span><br><span>产出：测试计划（T17）、测试用例（T17）、接口测试集合（T17）。</span></td><td><span>输入：提测版本、测试用例。</span><br><span>产出：缺陷记录（T18）、回归清单（T18）、测试报告（T19）、验收报告（T19）。</span></td></tr></tbody></table></figure><h2 id='4-填表建议'><span>4. 填表建议</span></h2><ol start='' ><li><p><span>大图中每个格子空间有限，建议使用“简化填表版”。</span></p></li><li><p><span>详细执行说明放在本文档第 2 节，表格中只放关键输入和产出。</span></p></li><li><p><span>如果用于培训或制度宣贯，可以在每个格子中增加“AI 辅助”一行。</span></p></li><li><p><span>如果用于项目执行，建议再加一个“确认人”字段，避免产出无人验收。</span></p></li></ol><p>&nbsp;</p></div></div>
+<body>
+  <main class="page">
+    <h1>开发 AI 辅助流程：角色输入产出矩阵</h1>
+
+    <section class="intro">
+      <p>本页将资料库原有的“角色 × 阶段”矩阵，重排为更适合图片展示的“阶段 × 岗位”结构。适合用于流程图重画、培训宣讲和汇报展示。</p>
+      <div class="chips">
+        <span class="chip">纵向：正式阶段顺序</span>
+        <span class="chip">横向：输入 / 产品 / 设计 / 开发 / 测试 / 输出</span>
+        <span class="chip">保留模板编号映射</span>
+        <span class="chip">适配图片版精简文案</span>
+      </div>
+    </section>
+
+    <section class="preview">
+      <h2>SVG 预览图</h2>
+      <p>下图是按“10 阶段 × 6 栏位”直接生成的可预览版本，适合继续导出到 PPT、文档或设计工具中微调。</p>
+      <img src="开发AI辅助流程_岗位输入产出图_10阶段.svg" alt="开发 AI 辅助流程岗位输入产出图">
+    </section>
+
+    <h2>图片改版文案</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="col-stage">阶段</th>
+            <th class="col-input">输入</th>
+            <th class="col-pm">产品经理</th>
+            <th class="col-design">设计师</th>
+            <th class="col-dev">开发工程师</th>
+            <th class="col-qa">测试工程师</th>
+            <th class="col-output">输出</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="stage-cell">0. 项目启动与治理</td>
+            <td>项目目标、初步范围、组织角色、AI 工具情况、安全合规要求</td>
+            <td>明确业务目标、范围边界、阶段门禁参与人</td>
+            <td>明确设计参与边界、原型协同方式、设计交付口径</td>
+            <td>建立项目目录、明确技术负责人、确认 AI 使用边界和治理方式</td>
+            <td>提前确认测试介入点、阶段准入准出和质量门禁</td>
+            <td>RACI 表、AI 使用边界与安全规范、阶段准入准出检查表、AI 效果度量表</td>
+          </tr>
+          <tr>
+            <td class="stage-cell">1. 产品输入与资料收集</td>
+            <td>业务背景、会议纪要、原始需求、竞品资料、客户诉求</td>
+            <td>形成业务背景与目标（T01）、PRD 草稿（T02）、功能清单（T03）</td>
+            <td>识别页面范围、设计依赖、原型缺口和交互风险</td>
+            <td>提前识别技术预警、字段口径疑问、权限疑问</td>
+            <td>提前识别可测性问题、验收缺口、异常和边界场景</td>
+            <td>产品需求包、字段与数据口径、权限规则、验收标准草稿、待澄清问题初稿</td>
+          </tr>
+          <tr>
+            <td class="stage-cell">2. 需求澄清与业务结构化</td>
+            <td>产品需求包、原型、流程图、字段、权限、待确认问题</td>
+            <td>关闭关键澄清问题，确认用户故事（T05）、业务规则和验收标准</td>
+            <td>补足页面需求说明（T06）和交互流程（T07）</td>
+            <td>提出技术问题清单（T04），参与最小功能模块拆分建议（T08）</td>
+            <td>形成测试疑问、补充验收场景和测试点草案（T17/T04）</td>
+            <td>需求澄清问题清单（T04）、结构化 PRD（T02）、用户故事（T05）、标准化业务流程图（T07）、验收标准</td>
+          </tr>
+          <tr>
+            <td class="stage-cell">3. 最小功能模块拆分</td>
+            <td>用户故事、业务流程、验收标准、字段与权限、优先级</td>
+            <td>确认模块边界、先后顺序和 MVP 范围</td>
+            <td>识别模块对应页面、组件、状态和设计依赖</td>
+            <td>输出最小功能模块拆分（T08），统一前后端数据库闭环</td>
+            <td>补模块测试范围、关键路径和回归范围</td>
+            <td>最小功能模块拆分表（T08）、模块边界说明、模块依赖关系、模块验收标准</td>
+          </tr>
+          <tr>
+            <td class="stage-cell">4. 技术方案设计</td>
+            <td>模块拆分结果、业务流程、字段口径、权限规则、验收标准</td>
+            <td>确认业务规则、验收口径和高风险边界未偏离需求</td>
+            <td>提供前端页面结构、组件拆分和设计还原关注点</td>
+            <td>输出技术方案（T11）、API 接口文档（T12）、数据库设计（T13）、权限/状态/安全方案</td>
+            <td>补测试计划草案、接口测试关注点、数据校验点</td>
+            <td>技术方案、API 文档、数据库设计、权限设计、状态机设计、安全设计、日志与监控方案</td>
+          </tr>
+          <tr>
+            <td class="stage-cell">5. 开发计划与 AI 任务拆解</td>
+            <td>技术方案、模块拆分、代码上下文、排期、风险清单</td>
+            <td>确认功能优先级、版本范围和关键依赖</td>
+            <td>提供设计交付物、标注和联动说明</td>
+            <td>拆开发任务和 AI 任务，形成 AI 编码任务清单（T14）、文件改动计划、风险清单</td>
+            <td>明确测试环境、测试数据、测试计划和提测节奏</td>
+            <td>开发任务拆解表、AI 编码任务清单（T14）、文件改动计划、分支计划、里程碑计划、风险清单</td>
+          </tr>
+          <tr>
+            <td class="stage-cell">6. AI 辅助编码与人工 Review</td>
+            <td>AI 任务清单、Prompt、技术方案、验收标准、现有代码</td>
+            <td>处理需求答疑、确认需求变更（T09）和业务规则解释</td>
+            <td>提供设计还原检查点（T10），参与关键交互走查</td>
+            <td>编码实现、补充单测、执行人工 Review（T15）和必要自查</td>
+            <td>准备联调用例、补测试数据、同步问题阻塞</td>
+            <td>代码变更、单元测试/接口测试、AI 代码 Review 清单（T15）、代码变更记录（T00）、问题阻塞清单</td>
+          </tr>
+          <tr>
+            <td class="stage-cell">7. 联调、测试与验收</td>
+            <td>提测版本、API 文档、数据库设计、测试用例、验收标准</td>
+            <td>参与业务验收，确认功能是否满足业务目标</td>
+            <td>执行 UI 走查，确认视觉、交互和状态还原</td>
+            <td>修复缺陷、补联调记录（T16）、说明回归影响范围</td>
+            <td>执行功能测试、权限测试、异常测试、回归测试，输出缺陷记录（T18）和测试报告（T19）</td>
+            <td>测试计划与用例（T17）、联调记录（T16）、缺陷记录与回归清单（T18）、测试报告/验收报告（T19）</td>
+          </tr>
+          <tr>
+            <td class="stage-cell">8. 上线交付</td>
+            <td>验收报告、发布内容、配置清单、脚本、回滚方案、监控指标</td>
+            <td>确认发布范围、业务通知、培训和上线验收口径</td>
+            <td>提供必要的页面说明、培训材料视觉支持</td>
+            <td>执行发布准备、数据迁移、回滚方案、运维交接</td>
+            <td>进行上线验证、回归抽检和结果确认</td>
+            <td>发布计划、上线检查清单、数据迁移方案、回滚方案、监控告警方案、运维手册、用户使用手册</td>
+          </tr>
+          <tr>
+            <td class="stage-cell">9. 复盘沉淀</td>
+            <td>项目交付结果、AI 使用记录、缺陷数据、工时估算、沉淀资产</td>
+            <td>复盘目标达成情况、需求质量和业务协同问题</td>
+            <td>复盘设计协作问题、组件复用价值和设计规范缺口</td>
+            <td>复盘 AI 编码收益、实现复用资产、规范优化建议</td>
+            <td>复盘缺陷类型、测试覆盖不足和回归经验</td>
+            <td>项目复盘报告、AI 效果度量表、Prompt 沉淀库、组件模块沉淀、规范优化建议、知识库文档</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>图片极简版文案</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="col-stage">阶段</th>
+            <th class="col-input">输入</th>
+            <th class="col-pm">产品经理</th>
+            <th class="col-design">设计师</th>
+            <th class="col-dev">开发工程师</th>
+            <th class="col-qa">测试工程师</th>
+            <th class="col-output">输出</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="stage-cell">项目启动与治理</td>
+            <td>目标、范围、角色、AI 边界</td>
+            <td>明确目标与门禁</td>
+            <td>明确设计协同口径</td>
+            <td>建目录、定边界</td>
+            <td>定测试门禁</td>
+            <td>RACI、AI 边界、阶段门禁</td>
+          </tr>
+          <tr>
+            <td class="stage-cell">产品输入与资料收集</td>
+            <td>原始需求、会议纪要、竞品资料</td>
+            <td>T01 / T02 / T03</td>
+            <td>页面范围与原型缺口</td>
+            <td>技术预警与字段权限疑问</td>
+            <td>可测性与验收缺口</td>
+            <td>产品需求包、待澄清问题</td>
+          </tr>
+          <tr>
+            <td class="stage-cell">需求澄清与业务结构化</td>
+            <td>需求包、原型、流程、字段权限</td>
+            <td>T04 / T05</td>
+            <td>T06 / T07</td>
+            <td>T04 / T08</td>
+            <td>T17 / T04</td>
+            <td>结构化 PRD、流程图、验收标准</td>
+          </tr>
+          <tr>
+            <td class="stage-cell">最小功能模块拆分</td>
+            <td>用户故事、流程、验收</td>
+            <td>模块优先级与边界</td>
+            <td>页面 / 组件依赖</td>
+            <td>T08</td>
+            <td>模块测试范围</td>
+            <td>模块拆分表、依赖、验收标准</td>
+          </tr>
+          <tr>
+            <td class="stage-cell">技术方案设计</td>
+            <td>模块拆分、字段权限、验收</td>
+            <td>业务规则确认</td>
+            <td>前端结构与还原点</td>
+            <td>T11 / T12 / T13</td>
+            <td>测试计划草案</td>
+            <td>技术方案、API、数据库、权限/状态方案</td>
+          </tr>
+          <tr>
+            <td class="stage-cell">开发计划与 AI 任务拆解</td>
+            <td>技术方案、代码上下文、排期</td>
+            <td>版本范围确认</td>
+            <td>设计交付物</td>
+            <td>T14、文件改动计划</td>
+            <td>测试计划与环境准备</td>
+            <td>任务拆解、风险清单、里程碑</td>
+          </tr>
+          <tr>
+            <td class="stage-cell">AI 辅助编码与人工 Review</td>
+            <td>AI 任务、Prompt、代码上下文</td>
+            <td>答疑与变更确认</td>
+            <td>UI 走查点</td>
+            <td>编码、单测、T15</td>
+            <td>联调准备</td>
+            <td>代码变更、Review 记录、阻塞清单</td>
+          </tr>
+          <tr>
+            <td class="stage-cell">联调、测试与验收</td>
+            <td>提测版本、接口文档、用例</td>
+            <td>业务验收</td>
+            <td>UI 走查</td>
+            <td>T16、缺陷修复</td>
+            <td>T18 / T19</td>
+            <td>缺陷、回归、测试/验收报告</td>
+          </tr>
+          <tr>
+            <td class="stage-cell">上线交付</td>
+            <td>验收报告、配置、脚本、回滚</td>
+            <td>发布范围与培训</td>
+            <td>交付材料支持</td>
+            <td>发布、迁移、回滚</td>
+            <td>上线验证</td>
+            <td>发布计划、检查清单、运维/用户手册</td>
+          </tr>
+          <tr>
+            <td class="stage-cell">复盘沉淀</td>
+            <td>结果、AI 记录、缺陷数据</td>
+            <td>业务复盘</td>
+            <td>设计复盘</td>
+            <td>技术复盘与资产沉淀</td>
+            <td>测试复盘</td>
+            <td>复盘报告、AI 度量、知识沉淀</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <strong class="cell-title">使用建议</strong>
+      <ul>
+        <li>如果要重画成参考图片那种流程大图，优先使用“图片改版文案”。</li>
+        <li>如果单格空间有限，直接使用“图片极简版文案”。</li>
+        <li>正式查阅角色与阶段的详细关系时，仍以 Markdown 文档中的完整矩阵为准。</li>
+      </ul>
+    </div>
+  </main>
 </body>
 </html>
