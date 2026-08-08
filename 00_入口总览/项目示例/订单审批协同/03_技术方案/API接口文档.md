@@ -11,6 +11,14 @@
 | API-005 | 审批处理 | POST | `/api/order-approvals/{id}/approve` | 通过 / 驳回 / 退回补充 |
 | API-006 | 财务确认 | POST | `/api/order-approvals/{id}/finance-confirm` | 确认生效 |
 
+## 1A. 状态字典与展示约定
+
+订单审批状态统一使用字典键 `ORDER_APPROVAL_STATUS`。`status` 返回稳定机器值，`statusLabel` 返回对应中文展示名；列表、详情、审批历史和导出均使用该映射，不允许页面自行硬编码状态中文名。
+
+| 字段 | 字典键 | 状态值示例 | 中文展示名示例 | 展示来源 | 兼容说明 |
+|---|---|---|---|---|---|
+| status / statusLabel | ORDER_APPROVAL_STATUS | `pending_approval` | 待审批 | 接口返回 | 新增值必须先补齐字典、页面、日志和测试 |
+
 ## 2. 接口详情
 
 ### API-005
@@ -35,7 +43,8 @@
 | 字段 | 类型 | 说明 |
 |---|---|---|
 | id | string | 单据 ID |
-| status | string | 最新状态 |
+| status | string | 最新状态稳定值，例如 `pending_finance` |
+| statusLabel | string | 最新状态中文展示名，例如“待财务确认” |
 | updated_at | string | 更新时间 |
 
 #### 错误码

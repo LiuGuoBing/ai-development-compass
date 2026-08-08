@@ -67,6 +67,8 @@ AGENTS.md
 05_AI约束规则/common/
 rules/permissions.md
 02_模板库/模板_项目推进主控.md
+02_模板库/模板_项目接入装配清单.md
+02_模板库/模板_已启用AI技能清单.md
 ```
 
 并将主控模板落为：
@@ -81,3 +83,11 @@ rules/permissions.md
 05_AI约束规则/java/rules/
 05_AI约束规则/frontend/rules/
 ```
+
+并按当前阶段复制已启用的 `skills/<skill-name>/SKILL.md` 至：
+
+```text
+00_项目治理/AI执行技能/<skill-name>/SKILL.md
+```
+
+项目内必须维护 `00_项目治理/项目接入装配清单.md` 和 `00_项目治理/AI执行技能/已启用技能清单.md`。

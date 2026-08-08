@@ -100,6 +100,33 @@ if ($masterIndexRef -and $masterDirectoryRef) {
   Write-Host "Master control reference missing from README or project directory structure." -ForegroundColor Red
 }
 
+Write-Host "== Check project bootstrap assets =="
+$bootstrapFiles = @(
+  ".\02_模板库\模板_项目接入装配清单.md",
+  ".\02_模板库\模板_已启用AI技能清单.md",
+  ".\05_AI约束规则\common\state-and-enum-consistency.md"
+)
+foreach ($file in $bootstrapFiles) {
+  if (Test-Path -LiteralPath $file) {
+    Write-Host "Found: $file" -ForegroundColor Green
+  } else {
+    Write-Host "Missing: $file" -ForegroundColor Red
+  }
+}
+$bootstrapIndexRefs = @(
+  "模板_项目接入装配清单.md",
+  "模板_已启用AI技能清单.md",
+  "state-and-enum-consistency.md"
+)
+$missingBootstrapIndexRefs = $bootstrapIndexRefs | Where-Object {
+  -not (Select-String -LiteralPath ".\README_文件索引.md" -SimpleMatch $_ -Quiet)
+}
+if ($missingBootstrapIndexRefs) {
+  Write-Host "Missing bootstrap index references: $($missingBootstrapIndexRefs -join ', ')" -ForegroundColor Red
+} else {
+  Write-Host "Project bootstrap index references complete." -ForegroundColor Green
+}
+
 $masterSections = @(
   "一体化推进思想",
   "需求分析结论",
@@ -136,6 +163,24 @@ if ($missingModuleClosureSections) {
   Write-Host "Missing T08 closure sections: $($missingModuleClosureSections -join ', ')" -ForegroundColor Red
 } else {
   Write-Host "T08 closure sections complete." -ForegroundColor Green
+}
+
+$stateDictionaryChecks = @(
+  @{ File = ".\02_模板库\T08_模板_最小功能模块拆分.md"; Text = "状态字典与展示映射" },
+  @{ File = ".\02_模板库\T12_模板_API接口文档.md"; Text = "状态字典与展示约定" },
+  @{ File = ".\02_模板库\T13_模板_数据库设计.md"; Text = "状态字典一致性" },
+  @{ File = ".\02_模板库\T06_模板_页面需求与交互说明.md"; Text = "中文展示规则" },
+  @{ File = ".\02_模板库\T15_模板_AI代码Review清单.md"; Text = "中文展示名" }
+)
+$missingStateDictionaryChecks = $stateDictionaryChecks | Where-Object {
+  -not (Select-String -LiteralPath $_.File -SimpleMatch $_.Text -Quiet)
+}
+if ($missingStateDictionaryChecks) {
+  $missingStateDictionaryChecks | ForEach-Object {
+    Write-Host "Missing state dictionary requirement '$($_.Text)' in $($_.File)" -ForegroundColor Red
+  }
+} else {
+  Write-Host "State dictionary and Chinese display requirements complete." -ForegroundColor Green
 }
 
 Write-Host "== Check model-neutral public rules =="

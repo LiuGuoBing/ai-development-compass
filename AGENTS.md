@@ -260,6 +260,7 @@ Get-ChildItem -Recurse -File
 4. common 公共约束
 5. 对应技术栈规则
 6. 项目专属规则
+7. 当前阶段已启用的 Skills 及其清单
 ```
 
 具体项目中的人或 AI 必须先读取 `项目推进主控.md`，确认主控版本、当前唯一主步骤、上一步证据、当前输入和下一动作，再按其中列出的路径读取其他文件。
@@ -272,6 +273,9 @@ AI 编码任务中必须写明：
 - common/security-and-privacy.md
 - common/testing-quality-gate.md
 - common/config-and-secrets.md
+- common/state-and-enum-consistency.md
 - java/rules/...
 - frontend/rules/...
 ```
+
+项目启动时必须使用 `模板_项目接入装配清单.md` 落为 `00_项目治理/项目接入装配清单.md`，登记实际复制的规则、模板、Skills 和来源版本；已启用 Skill 必须复制到 `00_项目治理/AI执行技能/<skill-name>/SKILL.md`，并在 `已启用技能清单.md` 中记录触发阶段、输入、输出和主控回写位置。

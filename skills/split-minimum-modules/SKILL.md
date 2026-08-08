@@ -22,7 +22,7 @@ description: Split requirements into minimum deliverable full-stack modules. Use
    - permission and data scope
    - abnormal and boundary cases
    - test cases and acceptance criteria
-4. For each business increment, explicitly verify business-logic, state, data, role/permission, exception/compensation, function-association, and acceptance closures. `Not applicable` requires a reason.
+4. For each business increment, explicitly verify business-logic, state, data, role/permission, exception/compensation, function-association, and acceptance closures. State closure must include one dictionary key, stable machine value, confirmed Chinese display name, and consistent use across database, API, logs, and pages. `Not applicable` requires a reason.
 5. For foundation-only modules, define technical completion evidence and the downstream business steps they enable instead of pretending they are business closures.
 6. Mark dependencies between modules.
 7. Classify each function or module by its role in the delivery progression: requirement baseline, minimum foundation, function skeleton, core closure, improvement, association/integration, complex scenario, or complete delivery.
@@ -44,3 +44,4 @@ description: Split requirements into minimum deliverable full-stack modules. Use
 - Modules are ready for technical design.
 - Every planned function maps to a requirement, acceptance criterion, dependency position, maturity label, and mainline step.
 - Every business increment has explicit business-logic, state, data, permission, exception, association, and acceptance closure conclusions.
+- Every user-facing status or enum has a confirmed Chinese display mapping, and no endpoint or page uses a conflicting value or label.
