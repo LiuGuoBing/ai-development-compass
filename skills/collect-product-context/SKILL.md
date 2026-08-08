@@ -22,6 +22,7 @@ description: Collect and normalize product and business context before AI-assist
 8. Use `T04_模板_需求澄清问题清单.md` for missing or conflicting information, especially gaps that block a usable PRD first draft.
 9. Continue asking for missing information when unknowns block requirement clarity or PRD draft quality. Do not fill gaps by invention.
 10. Mark whether the requirement should enter prototype validation. Recommend prototype validation for page-heavy, interaction-heavy, exploratory, or obviously incomplete inputs.
+11. Update `00_项目治理/项目推进主控.md` with the requirement source, initial target and boundary, known and unknown requirement-analysis items, and the current requirement-baseline step. Do not create implementation steps before blocking requirement gaps are explicit.
 
 ## Outputs
 
@@ -33,6 +34,7 @@ description: Collect and normalize product and business context before AI-assist
 - Requirement clarity conclusion.
 - PRD first-draft readiness judgment.
 - Prototype validation recommendation or exemption note.
+- Updated master-control requirement input and current baseline step.
 
 ## Exit Criteria
 

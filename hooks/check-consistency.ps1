@@ -79,6 +79,65 @@ foreach ($dir in $dirs) {
   }
 }
 
+Write-Host "== Check project master control =="
+$masterControlRequired = @(
+  ".\02_模板库\模板_项目推进主控.md",
+  ".\00_入口总览\项目示例\订单审批协同\00_项目治理\项目推进主控.md"
+)
+foreach ($file in $masterControlRequired) {
+  if (Test-Path -LiteralPath $file) {
+    Write-Host "Found: $file" -ForegroundColor Green
+  } else {
+    Write-Host "Missing: $file" -ForegroundColor Red
+  }
+}
+
+$masterIndexRef = Select-String -LiteralPath ".\README_文件索引.md" -SimpleMatch "模板_项目推进主控.md"
+$masterDirectoryRef = Select-String -LiteralPath ".\00_入口总览\项目文档目录结构.md" -SimpleMatch "项目推进主控.md"
+if ($masterIndexRef -and $masterDirectoryRef) {
+  Write-Host "Master control references complete." -ForegroundColor Green
+} else {
+  Write-Host "Master control reference missing from README or project directory structure." -ForegroundColor Red
+}
+
+$masterSections = @(
+  "一体化推进思想",
+  "需求分析结论",
+  "需求—功能—主线追踪",
+  "功能依赖与实施排序",
+  "唯一主线推进表",
+  "当前步骤执行卡",
+  "当前步骤闭环门禁",
+  "人工验收与偏差反馈",
+  "需求与主线变更记录",
+  "推进记录",
+  "多人和多 AI 接入协议"
+)
+$missingMasterSections = $masterSections | Where-Object {
+  -not (Select-String -LiteralPath ".\02_模板库\模板_项目推进主控.md" -SimpleMatch $_ -Quiet)
+}
+if ($missingMasterSections) {
+  Write-Host "Missing master control sections: $($missingMasterSections -join ', ')" -ForegroundColor Red
+} else {
+  Write-Host "Master control sections complete." -ForegroundColor Green
+}
+
+$moduleClosureSections = @(
+  "业务闭环定义",
+  "业务逻辑闭环",
+  "状态闭环",
+  "数据闭环",
+  "闭环完整性检查"
+)
+$missingModuleClosureSections = $moduleClosureSections | Where-Object {
+  -not (Select-String -LiteralPath ".\02_模板库\T08_模板_最小功能模块拆分.md" -SimpleMatch $_ -Quiet)
+}
+if ($missingModuleClosureSections) {
+  Write-Host "Missing T08 closure sections: $($missingModuleClosureSections -join ', ')" -ForegroundColor Red
+} else {
+  Write-Host "T08 closure sections complete." -ForegroundColor Green
+}
+
 Write-Host "== Check model-neutral public rules =="
 $modelBoundPatterns = @(
   "你是Claude\s*[0-9]",

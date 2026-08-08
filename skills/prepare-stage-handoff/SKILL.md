@@ -7,21 +7,23 @@ description: Prepare a stage handoff summary for an AI-assisted development proj
 
 ## Inputs
 
+- The current version of `00_项目治理/项目推进主控.md`.
 - Current phase documents and outputs.
 - Known missing inputs, risks, blockers, and acceptance results.
 - Relevant stage gate criteria.
 
 ## Actions
 
-1. Identify the current phase and its expected exit conditions.
-2. Summarize the current phase conclusion in one concise statement.
-3. Record validated evidence such as compile, test, run, review, or manual verification results.
-4. List unfinished work that must carry forward.
-5. Judge whether the phase can close and whether the next phase can start.
-6. List missing inputs that block the next phase.
-7. Record current risks and blockers.
-8. Recommend the next concrete action and the reading order for the next session.
-9. Suggest whether to update `current-state`, `roadmap`, or `handoff` artifacts.
+1. Read the master control file and use its current main step as the only current-state source.
+2. Identify the current phase and its expected exit conditions.
+3. Summarize the current phase conclusion in one concise statement.
+4. Record validated evidence such as compile, test, run, review, or manual verification results.
+5. List unfinished work that must carry forward.
+6. Judge whether the phase can close and whether the next phase can start.
+7. List missing inputs that block the next phase.
+8. Record current risks and blockers.
+9. Recommend the next concrete action and the reading order for the next session.
+10. Update the master control first; generate `current-state`, `roadmap`, or `handoff` only as derived views with the source master version.
 
 ## Outputs
 

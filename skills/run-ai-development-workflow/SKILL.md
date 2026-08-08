@@ -7,7 +7,7 @@ description: Orchestrate the full company AI-assisted software development workf
 
 ## Purpose
 
-Use this as the top-level dispatcher for a project. First determine the project's current phase, then invoke the matching phase skill or produce the next-stage checklist and stage handoff summary.
+Use this as the top-level dispatcher for a project. Treat `00_项目治理/项目推进主控.md` as the single dynamic source of truth, identify its one current main step, then invoke the matching phase skill or produce the next-step checklist.
 
 ## Phase Map
 
@@ -25,8 +25,8 @@ Use this as the top-level dispatcher for a project. First determine the project'
 
 ## Operating Steps
 
-1. Read `README_文件索引.md`, `AGENTS.md`, `vault/project-state.md`, and `00_入口总览/AI辅助开发推进主线.md`.
-2. Identify the current project phase from available artifacts, not from assumptions.
+1. For a concrete project, read `00_项目治理/项目推进主控.md` first. For framework maintenance, read `README_文件索引.md`, `AGENTS.md`, `vault/project-state.md`, and `00_入口总览/AI辅助开发推进主线.md`.
+2. Confirm the control-file version, current main step, current status, previous-step evidence, required inputs, and next action. Do not infer a different current step from supporting files.
 3. If the phase is unclear, list missing inputs and propose the earliest safe phase to start.
 4. For the selected phase, produce:
    - inputs already available
@@ -35,7 +35,14 @@ Use this as the top-level dispatcher for a project. First determine the project'
    - expected outputs and templates
    - phase exit conditions
    - if the phase is product context or requirement structuring, state whether the PRD has passed at least one structured quality check
-5. Produce stage handoff output:
+5. Update or propose updates to the master control file:
+   - current main step and current action
+   - previous-step evidence and unfinished work
+   - inputs, prerequisites, dependencies, and expected outputs
+   - acceptance criteria and human confirmation
+   - requirement or mainline changes and affected downstream files
+   - append-only progress record
+6. When needed, produce a derived stage handoff output:
    - current goal
    - current phase conclusion
    - validated evidence
@@ -44,14 +51,10 @@ Use this as the top-level dispatcher for a project. First determine the project'
    - whether the next phase can start
    - current risks and blockers
    - recommended next step
-6. Recommend status artifact updates:
-   - identify the highest-priority entry document for the next session
-   - update `current-state` when progress or blockers change
-   - update `roadmap` when priorities or phase sequence changes
-   - generate or refresh `handoff` when work crosses sessions, people, or tools
-7. Update or recommend updates to `vault/project-state.md` when long-lived status changes.
-8. Record repeated failures in `evals/failure-cases.md`.
-9. Run `hooks/check-consistency.ps1` after changing shared templates, rules, or skill indexes.
+7. Generate roadmap, current-state, or handoff only as optional views derived from the master; they must record the source master version and must not diverge.
+8. Update or recommend updates to `vault/project-state.md` when long-lived framework status changes.
+9. Record repeated failures in `evals/failure-cases.md`.
+10. Run `hooks/check-consistency.ps1` after changing shared templates, rules, or skill indexes.
 
 ## Guardrails
 
@@ -62,3 +65,5 @@ Use this as the top-level dispatcher for a project. First determine the project'
 - Keep AI tasks small enough to review and test.
 - Human review owns final quality; AI output is not automatically accepted.
 - No work is complete without explicit validation evidence.
+- A project has only one current main step. Parallel work is allowed only for independent subtasks under that step.
+- Only human acceptance can close a main step. Requirement deviations must be recorded in the master before downstream documents are synchronized.

@@ -22,17 +22,25 @@ description: Split requirements into minimum deliverable full-stack modules. Use
    - permission and data scope
    - abnormal and boundary cases
    - test cases and acceptance criteria
-4. Mark dependencies between modules.
-5. Identify modules too large for AI coding and split them further inside the module.
+4. For each business increment, explicitly verify business-logic, state, data, role/permission, exception/compensation, function-association, and acceptance closures. `Not applicable` requires a reason.
+5. For foundation-only modules, define technical completion evidence and the downstream business steps they enable instead of pretending they are business closures.
+6. Mark dependencies between modules.
+7. Classify each function or module by its role in the delivery progression: requirement baseline, minimum foundation, function skeleton, core closure, improvement, association/integration, complex scenario, or complete delivery.
+8. Order the modules by real foundation, business, data, interface, and external dependencies. Do not order only by frontend/backend ownership or document phase.
+9. Update `00_项目治理/项目推进主控.md` with the dependency table, closure gate, and the single ordered `S001...` mainline.
+10. Identify modules too large for AI coding and split them further inside the current main step.
 
 ## Outputs
 
 - Minimum function module list.
 - Module boundary and dependency map.
 - Full-stack delivery checklist per module.
+- Ordered implementation mainline from minimum foundation to complete delivery.
 
 ## Exit Criteria
 
 - Every module has frontend, backend, database, permission, exception, test, and acceptance coverage.
 - No module depends on an unstated business decision.
 - Modules are ready for technical design.
+- Every planned function maps to a requirement, acceptance criterion, dependency position, maturity label, and mainline step.
+- Every business increment has explicit business-logic, state, data, permission, exception, association, and acceptance closure conclusions.

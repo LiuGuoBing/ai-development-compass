@@ -21,6 +21,7 @@ description: Turn incomplete product input into structured requirements. Use whe
 7. Check consistency between clarification list, PRD, user stories, business process, and page interaction description. Record conflicts instead of silently choosing one version.
 8. Link user stories, process nodes, function points, and acceptance criteria.
 9. Do not allow module splitting while P0 clarification questions remain open or the PRD still has unresolved blocking gaps.
+10. Update the master control's requirement-analysis conclusion and `requirement -> function -> acceptance -> mainline step` traceability. Unconfirmed needs remain marked as gaps and must not silently become implementation steps.
 
 ## Outputs
 
@@ -31,6 +32,7 @@ description: Turn incomplete product input into structured requirements. Use whe
 - Acceptance criteria draft.
 - Requirement traceability relation.
 - Consistency check conclusion for clarification list, PRD, stories, flow, and page interaction.
+- Updated requirement-to-function traceability in the project master control.
 
 ## Exit Criteria
 
