@@ -14,8 +14,8 @@ description: Add or classify AI development rules for the company process librar
 1. 阅读：
 
 ```text
-05_AI约束规则/README_AI约束规则管理.md
-05_AI约束规则/公共约束缺口与补充建议.md
+04_AI约束规则/README_AI约束规则管理.md
+04_AI约束规则/公共约束缺口与补充建议.md
 README_文件索引.md
 ```
 
@@ -23,9 +23,9 @@ README_文件索引.md
 
 | 层级 | 目录 |
 |---|---|
-| 公司公共约束 | `05_AI约束规则/common/` |
-| Java / 后端技术栈 | `05_AI约束规则/java/rules/` |
-| 前端技术栈 | `05_AI约束规则/frontend/rules/` |
+| 公司公共约束 | `04_AI约束规则/common/` |
+| Java / 后端技术栈 | `04_AI约束规则/java/rules/` |
+| 前端技术栈 | `04_AI约束规则/frontend/rules/` |
 | 项目专属规则 | 不放入公共规则，建议放具体项目仓库 |
 
 3. 过滤项目专属内容：
@@ -44,7 +44,7 @@ README_文件索引.md
 4. 同步索引：
 
 ```text
-05_AI约束规则/README_AI约束规则管理.md
+04_AI约束规则/README_AI约束规则管理.md
 README_文件索引.md
 ```
 

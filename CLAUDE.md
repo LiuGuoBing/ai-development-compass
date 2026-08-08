@@ -17,7 +17,7 @@
 ```text
 流程规范
 模板库
-角色矩阵
+模板编号
 AI 约束规则
 入口索引
 归档资料
@@ -29,8 +29,7 @@ AI 约束规则
 README_文件索引.md
 AGENTS.md
 00_入口总览/AI辅助开发推进主线.md
-03_图表矩阵/角色输入产出矩阵_模板对应关系.md
-05_AI约束规则/README_AI约束规则管理.md
+04_AI约束规则/README_AI约束规则管理.md
 ```
 
 如果需求不明确，先列出假设、待确认问题和影响范围，不要直接猜测并修改。
@@ -54,7 +53,6 @@ AGENTS.md
 ```text
 02_模板库/ 文件名
 模板文件一级标题
-03_图表矩阵/角色输入产出矩阵_模板对应关系.md
 README_文件索引.md
 ```
 
@@ -66,10 +64,10 @@ README_文件索引.md
 
 ```text
 目标：新增一个公共约束
-验证：文件已放入 05_AI约束规则/common/，README 已更新，规则管理说明已引用
+验证：文件已放入 04_AI约束规则/common/，README 已更新，规则管理说明已引用
 
-目标：新增一个矩阵模板
-验证：文件名、标题、T 编号、矩阵对应关系、README 均一致
+目标：新增一个编号模板
+验证：文件名、标题、T 编号、README 均一致
 ```
 
 完成后必须说明：
@@ -113,5 +111,5 @@ CLAUDE.md
 AGENTS.md
 CURSOR.md
 .cursor/rules/ai-development-guidelines.mdc
-05_AI约束规则/common/ai-behavior.md
+04_AI约束规则/common/ai-behavior.md
 ```

@@ -13,7 +13,7 @@ description: Execute AI-assisted coding with human review discipline. Use when i
 
 1. Read the task and relevant source files before editing.
 2. Keep edits within the declared scope.
-3. Apply project and technology rules from `AGENTS.md`, `rules/permissions.md`, and `05_AI约束规则/`.
+3. Apply project and technology rules from `AGENTS.md`, `rules/permissions.md`, and `04_AI约束规则/`.
 4. Run the validation method defined in the task.
 5. Use `T15_模板_AI代码Review清单.md` to review:
    - requirement match

@@ -15,7 +15,7 @@ description: Produce technical design for AI-assisted development modules. Use w
 1. Use `T11_模板_技术方案设计.md` for architecture and module implementation design.
 2. Use `T12_模板_API接口文档.md` for endpoints, parameters, responses, errors, and auth.
 3. Use `T13_模板_数据库设计.md` for tables, fields, indexes, constraints, migration, and rollback.
-4. Apply relevant rules from `05_AI约束规则/common/`, `java/rules/`, and `frontend/rules/`.
+4. Apply relevant rules from `04_AI约束规则/common/`, `java/rules/`, and `frontend/rules/`.
 5. Explicitly review permission, state transition, data consistency, idempotency, logging, monitoring, and security risks.
 6. Record unresolved design risks before moving to AI task planning.
 

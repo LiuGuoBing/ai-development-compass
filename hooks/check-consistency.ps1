@@ -104,7 +104,16 @@ Write-Host "== Check project bootstrap assets =="
 $bootstrapFiles = @(
   ".\02_模板库\模板_项目接入装配清单.md",
   ".\02_模板库\模板_已启用AI技能清单.md",
-  ".\05_AI约束规则\common\state-and-enum-consistency.md"
+  ".\02_模板库\模板_真实试点验证记录.md",
+  ".\04_AI约束规则\common\recommended-project-defaults.md",
+  ".\04_AI约束规则\common\state-and-enum-consistency.md",
+  ".\04_AI约束规则\common\api-contract-and-compatibility.md",
+  ".\04_AI约束规则\common\dependency-and-license.md",
+  ".\04_AI约束规则\common\document-sync.md",
+  ".\04_AI约束规则\common\data-migration.md",
+  ".\04_AI约束规则\common\logging-observability.md",
+  ".\04_AI约束规则\common\frontend-ux.md",
+  ".\04_AI约束规则\common\time-money-i18n.md"
 )
 foreach ($file in $bootstrapFiles) {
   if (Test-Path -LiteralPath $file) {
@@ -116,7 +125,16 @@ foreach ($file in $bootstrapFiles) {
 $bootstrapIndexRefs = @(
   "模板_项目接入装配清单.md",
   "模板_已启用AI技能清单.md",
-  "state-and-enum-consistency.md"
+  "模板_真实试点验证记录.md",
+  "recommended-project-defaults.md",
+  "state-and-enum-consistency.md",
+  "api-contract-and-compatibility.md",
+  "dependency-and-license.md",
+  "document-sync.md",
+  "data-migration.md",
+  "logging-observability.md",
+  "frontend-ux.md",
+  "time-money-i18n.md"
 )
 $missingBootstrapIndexRefs = $bootstrapIndexRefs | Where-Object {
   -not (Select-String -LiteralPath ".\README_文件索引.md" -SimpleMatch $_ -Quiet)
@@ -125,6 +143,36 @@ if ($missingBootstrapIndexRefs) {
   Write-Host "Missing bootstrap index references: $($missingBootstrapIndexRefs -join ', ')" -ForegroundColor Red
 } else {
   Write-Host "Project bootstrap index references complete." -ForegroundColor Green
+}
+
+Write-Host "== Check Java recommended defaults =="
+$javaRecommendedDefaults = ".\04_AI约束规则\java\rules\recommended-defaults.mdc"
+$javaRecommendedDefaultsRefs = @(
+  ".\04_AI约束规则\java\rules\README.md",
+  ".\04_AI约束规则\README_AI约束规则管理.md",
+  ".\02_模板库\模板_项目接入装配清单.md"
+)
+if (-not (Test-Path -LiteralPath $javaRecommendedDefaults)) {
+  Write-Host "Missing: $javaRecommendedDefaults" -ForegroundColor Red
+} elseif ($javaRecommendedDefaultsRefs | Where-Object { -not (Select-String -LiteralPath $_ -SimpleMatch "recommended-defaults.mdc" -Quiet) }) {
+  Write-Host "Java recommended defaults reference missing." -ForegroundColor Red
+} else {
+  Write-Host "Java recommended defaults complete." -ForegroundColor Green
+}
+
+Write-Host "== Check frontend recommended defaults =="
+$frontendRecommendedDefaults = ".\04_AI约束规则\frontend\rules\recommended-defaults.mdc"
+$frontendRecommendedDefaultsRefs = @(
+  ".\04_AI约束规则\frontend\rules\README.md",
+  ".\04_AI约束规则\README_AI约束规则管理.md",
+  ".\02_模板库\模板_项目接入装配清单.md"
+)
+if (-not (Test-Path -LiteralPath $frontendRecommendedDefaults)) {
+  Write-Host "Missing: $frontendRecommendedDefaults" -ForegroundColor Red
+} elseif ($frontendRecommendedDefaultsRefs | Where-Object { -not (Select-String -LiteralPath $_ -SimpleMatch "recommended-defaults.mdc" -Quiet) }) {
+  Write-Host "Frontend recommended defaults reference missing." -ForegroundColor Red
+} else {
+  Write-Host "Frontend recommended defaults complete." -ForegroundColor Green
 }
 
 $masterSections = @(
@@ -183,6 +231,32 @@ if ($missingStateDictionaryChecks) {
   Write-Host "State dictionary and Chinese display requirements complete." -ForegroundColor Green
 }
 
+Write-Host "== Check technology-neutral core rules =="
+$coreRuleFiles = @(
+  ".\04_AI约束规则\java\rules\java-development.mdc",
+  ".\04_AI约束规则\java\rules\web-api.mdc",
+  ".\04_AI约束规则\java\rules\base.mdc",
+  ".\04_AI约束规则\java\rules\global.mdc",
+  ".\04_AI约束规则\frontend\rules\develop.mdc",
+  ".\04_AI约束规则\frontend\rules\api.mdc",
+  ".\04_AI约束规则\frontend\rules\global.mdc"
+)
+$projectBoundPatterns = @(
+  "GYL B2B",
+  "商城\\+供应链",
+  "MD5\\.create",
+  "/api/(admin|app|wms)",
+  "Vant 4",
+  "mockManager"
+)
+$projectBoundCoreRuleRefs = Select-String -Path $coreRuleFiles -Pattern $projectBoundPatterns
+if ($projectBoundCoreRuleRefs) {
+  Write-Host "Project-bound or unsafe content found in core rules:" -ForegroundColor Red
+  $projectBoundCoreRuleRefs
+} else {
+  Write-Host "Core Java and frontend rules are technology-neutral." -ForegroundColor Green
+}
+
 Write-Host "== Check model-neutral public rules =="
 $modelBoundPatterns = @(
   "你是Claude\s*[0-9]",
@@ -192,9 +266,9 @@ $modelBoundPatterns = @(
   "推理过程"
 )
 $publicRuleFiles = @(
-  ".\05_AI约束规则\common\*.md",
-  ".\05_AI约束规则\java\rules\*.mdc",
-  ".\05_AI约束规则\frontend\rules\*.mdc"
+  ".\04_AI约束规则\common\*.md",
+  ".\04_AI约束规则\java\rules\*.mdc",
+  ".\04_AI约束规则\frontend\rules\*.mdc"
 )
 $modelBoundRefs = Select-String -Path $publicRuleFiles -Pattern $modelBoundPatterns |
   Where-Object {

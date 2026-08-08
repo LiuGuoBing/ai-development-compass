@@ -27,7 +27,7 @@ Cursor 规则应与 `AGENTS.md` 保持一致。
 1. 修改前先阅读索引和主线文档。
 2. 不猜需求，不扩大范围。
 3. 修改模板编号时保持文件名、标题、矩阵和 README 同步。
-4. 新增规则文件放入 `05_AI约束规则`。
+4. 新增规则文件放入 `04_AI约束规则`。
 5. 不把项目专属规则混入公司公共规范。
 6. 重复流程沉淀到 `skills/`，项目状态沉淀到 `vault/`。
 7. 失败案例沉淀到 `evals/`，权限规则沉淀到 `rules/`，校验逻辑沉淀到 `hooks/`。
@@ -64,7 +64,7 @@ AGENTS.md
 CLAUDE.md
 .cursor/rules/ai-development-guidelines.mdc
 AGENTS.md
-05_AI约束规则/common/
+04_AI约束规则/common/
 rules/permissions.md
 02_模板库/模板_项目推进主控.md
 02_模板库/模板_项目接入装配清单.md
@@ -80,8 +80,8 @@ rules/permissions.md
 再按项目技术栈选择：
 
 ```text
-05_AI约束规则/java/rules/
-05_AI约束规则/frontend/rules/
+04_AI约束规则/java/rules/
+04_AI约束规则/frontend/rules/
 ```
 
 并按当前阶段复制已启用的 `skills/<skill-name>/SKILL.md` 至：

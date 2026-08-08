@@ -14,7 +14,7 @@ description: Retrospect AI-assisted development outcomes and improve reusable as
 1. Use `02_模板库/模板_AI效果度量表.md` to measure adoption, saved time, rework, defects, and useful scenarios.
 2. Add repeated failures to `evals/failure-cases.md`.
 3. Add repeated successful procedures to `skills/` only when they are stable and reusable.
-4. Add repeated rules or constraints to `05_AI约束规则/` or `rules/` according to scope.
+4. Add repeated rules or constraints to `04_AI约束规则/` or `rules/` according to scope.
 5. Update `vault/project-state.md` and `vault/decisions.md` for long-lived status and decisions.
 6. If template numbering, platform rules, or directories change, run `hooks/check-consistency.ps1`.
 
