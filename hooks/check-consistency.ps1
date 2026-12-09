@@ -145,6 +145,46 @@ if ($missingBootstrapIndexRefs) {
   Write-Host "Project bootstrap index references complete." -ForegroundColor Green
 }
 
+Write-Host "== Check project Skill visibility =="
+$skillVisibilityFiles = @(
+  ".\02_模板库\模板_项目接入装配清单.md",
+  ".\02_模板库\模板_已启用AI技能清单.md",
+  ".\02_模板库\模板_项目推进主控.md",
+  ".\00_入口总览\AI辅助开发推进主线.md",
+  ".\00_入口总览\项目示例\订单审批协同\00_项目治理\AI执行技能\已启用技能清单.md"
+)
+$missingSkillVisibilityFiles = $skillVisibilityFiles | Where-Object { -not (Test-Path -LiteralPath $_) }
+if ($missingSkillVisibilityFiles) {
+  Write-Host "Missing Skill visibility files: $($missingSkillVisibilityFiles -join ', ')" -ForegroundColor Red
+} else {
+  $skillVisibilityChecks = @(
+    @{ File = ".\02_模板库\模板_已启用AI技能清单.md"; Text = "主要用途" },
+    @{ File = ".\02_模板库\模板_项目推进主控.md"; Text = "当前步骤所需 Skills 与规则" },
+    @{ File = ".\00_入口总览\AI辅助开发推进主线.md"; Text = "Skills 阶段使用映射" },
+    @{ File = ".\00_入口总览\项目示例\订单审批协同\00_项目治理\项目推进主控.md"; Text = "当前步骤所需 Skills 与规则" },
+    @{ File = ".\00_入口总览\项目示例\订单审批协同\00_项目治理\AI执行技能\已启用技能清单.md"; Text = "阶段映射与后续启用" }
+  )
+  $missingSkillVisibilityChecks = $skillVisibilityChecks | Where-Object {
+    -not (Select-String -LiteralPath $_.File -SimpleMatch $_.Text -Quiet)
+  }
+  $sampleCopiedSkills = @(
+    ".\00_入口总览\项目示例\订单审批协同\00_项目治理\AI执行技能\run-ai-development-workflow\SKILL.md",
+    ".\00_入口总览\项目示例\订单审批协同\00_项目治理\AI执行技能\test-accept-delivery\SKILL.md",
+    ".\00_入口总览\项目示例\订单审批协同\00_项目治理\AI执行技能\prepare-stage-handoff\SKILL.md"
+  )
+  $missingSampleCopiedSkills = $sampleCopiedSkills | Where-Object { -not (Test-Path -LiteralPath $_) }
+  if ($missingSkillVisibilityChecks -or $missingSampleCopiedSkills) {
+    $missingSkillVisibilityChecks | ForEach-Object {
+      Write-Host "Missing Skill visibility marker '$($_.Text)' in $($_.File)" -ForegroundColor Red
+    }
+    if ($missingSampleCopiedSkills) {
+      Write-Host "Missing copied sample Skills: $($missingSampleCopiedSkills -join ', ')" -ForegroundColor Red
+    }
+  } else {
+    Write-Host "Project Skill visibility complete." -ForegroundColor Green
+  }
+}
+
 Write-Host "== Check Java recommended defaults =="
 $javaRecommendedDefaults = ".\04_AI约束规则\java\rules\recommended-defaults.mdc"
 $javaRecommendedDefaultsRefs = @(
