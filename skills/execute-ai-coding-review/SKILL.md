@@ -13,7 +13,7 @@ description: Execute AI-assisted coding with human review discipline. Use when i
 
 1. Read the task and relevant source files before editing.
 2. Keep edits within the declared scope.
-3. Apply project and technology rules from `AGENTS.md`, `rules/permissions.md`, and `04_AI约束规则/`.
+3. Read project AGENTS.md and the current master card. Resolve T15 and applicable rules via `00_项目治理/项目接入装配清单.md` and `00_项目治理/AI约束规则/`. Report missing required inputs before affected work.
 4. Run the validation method defined in the task.
 5. Use `T15_模板_AI代码Review清单.md` to review:
    - requirement match
@@ -22,7 +22,7 @@ description: Execute AI-assisted coding with human review discipline. Use when i
    - error handling
    - tests and regressions
    - maintainability
-6. Record failures that should become future evals in `evals/failure-cases.md`.
+6. Record failures and regression evidence in the project review or defect record and reference it from the current master step.
 
 ## Outputs
 

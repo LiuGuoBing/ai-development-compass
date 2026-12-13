@@ -11,6 +11,8 @@
 
 ## 2. 当前规则目录
 
+移动端使用 `mobile/rules/mobile-development.md`，按目标平台加选同目录的 `android.md`、`ios.md`。双端项目分别记录验证结果。
+
 ```text
 04_AI约束规则/
 ├─ common/

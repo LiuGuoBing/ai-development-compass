@@ -12,11 +12,11 @@ description: Turn incomplete product input into structured requirements. Use whe
 
 ## Actions
 
-1. Generate or update `T04_模板_需求澄清问题清单.md`.
+1. Work from the current master step. Record only unresolved questions affecting this increment; use T04 when a separate list helps.
 2. Prioritize questions as P0, P1, P2. P0 blocks design or coding.
-3. Draft or update `T02_模板_PRD需求文档.md`, then perform at least one structured PRD quality check before treating it as stable.
-4. Convert confirmed needs into `T05_模板_用户故事文档.md`.
-5. Draw or update business process with `T07_模板_标准化业务流程图.md`.
+3. Check scope, actors, rules and observable acceptance criteria against confirmed inputs. Update T02 when applicable; a small clarification can stay on the master card.
+4. Use T05 when distinct user goals need clarification and T07 when branching or handoffs need a diagram. Do not duplicate existing evidence.
+5. For UI changes, use T06 or a local page reference with the delta. Validate uncertain interactions before requesting new visuals. Do not infer business rules from sample data.
 6. Confirm main flow, branch flow, abnormal flow, state change, data change, permission, audit needs, and page states.
 7. Check consistency between clarification list, PRD, user stories, business process, and page interaction description. Record conflicts instead of silently choosing one version.
 8. Link user stories, process nodes, function points, and acceptance criteria.
@@ -24,6 +24,8 @@ description: Turn incomplete product input into structured requirements. Use whe
 10. Update the master control's requirement-analysis conclusion and `requirement -> function -> acceptance -> mainline step` traceability. Unconfirmed needs remain marked as gaps and must not silently become implementation steps.
 
 ## Outputs
+
+The master trace and testable criteria are required. Keep other evidence below only where relevant; reference existing local sections instead of creating empty files.
 
 - Closed and open clarification list.
 - PRD draft and PRD quality check conclusion.
@@ -37,7 +39,7 @@ description: Turn incomplete product input into structured requirements. Use whe
 ## Exit Criteria
 
 - P0 clarification questions are closed.
-- PRD has passed at least one structured check and blocking gaps are explicit.
+- The current scope has passed a structured check; unresolved blockers stop the affected work.
 - Core business flow is confirmed by product, development, and test.
 - PRD, flow, and page interaction description have no unresolved major conflict.
 - Acceptance criteria can be used to split minimum modules.

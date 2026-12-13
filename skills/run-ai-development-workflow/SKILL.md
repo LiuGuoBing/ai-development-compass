@@ -26,6 +26,7 @@ Use this as the top-level dispatcher for a project. Treat `00_项目治理/项�
 ## Operating Steps
 
 1. For a concrete project, read `00_项目治理/项目推进主控.md` first. For framework maintenance, read `README_文件索引.md`, `AGENTS.md`, `vault/project-state.md`, and `00_入口总览/AI辅助开发推进主线.md`.
+   For project execution, resolve template IDs through `00_项目治理/项目接入装配清单.md` and enabled skills through `00_项目治理/AI执行技能/已启用技能清单.md`. Use the registered local paths, not source-library filenames. If required assets are missing, report the gap and pause affected work. For initial setup without a master, start with project-kickoff-governance.
 2. Confirm the control-file version, current main step, current status, previous-step evidence, required inputs, and next action. Do not infer a different current step from supporting files.
 3. If the phase is unclear, list missing inputs and propose the earliest safe phase to start.
 4. For the selected phase, produce:
@@ -53,7 +54,7 @@ Use this as the top-level dispatcher for a project. Treat `00_项目治理/项�
    - recommended next step
 7. Generate roadmap, current-state, or handoff only as optional views derived from the master; they must record the source master version and must not diverge.
 8. Update or recommend updates to `vault/project-state.md` when long-lived framework status changes.
-9. Record repeated failures in `evals/failure-cases.md`.
+9. In projects, reference failures from the master using local evidence. Only for framework maintenance, record repeated failures in `evals/failure-cases.md`.
 10. Run `hooks/check-consistency.ps1` after changing shared templates, rules, or skill indexes.
 
 ## Guardrails

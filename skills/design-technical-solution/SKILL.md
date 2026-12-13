@@ -7,25 +7,21 @@ description: Produce technical design for AI-assisted development modules. Use w
 
 ## Inputs
 
-- Minimum module split, user stories, business process, acceptance criteria.
+- Current master step, confirmed scope and acceptance criteria; existing stories or flows if relevant.
 - Existing architecture, coding rules, common constraints, technology stack rules.
 
 ## Actions
 
-1. Use `T11_模板_技术方案设计.md` for architecture and module implementation design.
-2. Use `T12_模板_API接口文档.md` for endpoints, parameters, responses, errors, and auth.
-3. Use `T13_模板_数据库设计.md` for tables, fields, indexes, constraints, migration, and rollback.
-4. Apply relevant rules from `04_AI约束规则/common/`, `java/rules/`, and `frontend/rules/`.
+1. Compare the current request with the existing implementation. For a local change with no new design decision, record scope and verification on the master card. Use T11 for material decisions, cross-module dependencies or high risks.
+2. Update T12 for changed API contracts and T13 for changed database structures or migrations. Reference unchanged sources. Honor explicit system design deliverables.
+3. Do not add speculative infrastructure or fallback behavior. Stop at the requested design; do not start coding without authorization.
+4. Read the project's local common and applicable stack rules, including mobile rules for target platforms.
 5. Explicitly review permission, state transition, data consistency, idempotency, logging, monitoring, and security risks.
 6. Record unresolved design risks before moving to AI task planning.
 
 ## Outputs
 
-- Technical design.
-- API document.
-- Database design.
-- Permission and state design.
-- Risk and dependency list.
+- Record the chosen approach, affected scope, checks and local evidence paths in the master step. Attach only applicable design, contract, data, permission and risk details.
 
 ## Exit Criteria
 

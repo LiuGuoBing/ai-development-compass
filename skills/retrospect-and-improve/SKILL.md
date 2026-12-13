@@ -1,6 +1,6 @@
 ---
 name: retrospect-and-improve
-description: Retrospect AI-assisted development outcomes and improve reusable assets. Use after a project or milestone to measure AI effectiveness, capture useful prompts, record failure cases as evals, update rules, improve templates, and refresh vault state.
+description: 在项目或里程碑交付后复盘验证结果、失败案例和改进建议，不修改母资料库。
 ---
 
 # Retrospect And Improve
@@ -11,22 +11,10 @@ description: Retrospect AI-assisted development outcomes and improve reusable as
 
 ## Actions
 
-1. Use `02_模板库/模板_AI效果度量表.md` to measure adoption, saved time, rework, defects, and useful scenarios.
-2. Add repeated failures to `evals/failure-cases.md`.
-3. Add repeated successful procedures to `skills/` only when they are stable and reusable.
-4. Add repeated rules or constraints to `04_AI约束规则/` or `rules/` according to scope.
-5. Update `vault/project-state.md` and `vault/decisions.md` for long-lived status and decisions.
-6. If template numbering, platform rules, or directories change, run `hooks/check-consistency.ps1`.
-
-## Outputs
-
-- AI effectiveness summary.
-- Failure cases and regression checks.
-- Rule, template, or skill improvement suggestions.
-- Updated project state and decisions.
+1. 从项目主控的验收记录和本轮证据复盘。已有度量数据时再引用，不推算无依据的节省时间。
+2. 在主控推进记录中追加结论、复现条件和回归措施。详细案例可放在项目文档根下的 `08_复盘沉淀/`，主控只引用本地位置。
+3. 通用规则、模板和技能的改进仅列为候选建议，另行授权后再由母库维护流程评估。不得创建平行状态文件或自动开启下一轮。
 
 ## Exit Criteria
 
-- Lessons are captured in the right durable location.
-- Repeated failures have prevention or detection measures.
-- The process library is easier to reuse in the next project.
+结论可追溯到项目证据，遗留风险和建议已交给负责人，未确认的建议不作为新需求。

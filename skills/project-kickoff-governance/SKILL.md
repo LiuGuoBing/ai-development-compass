@@ -13,26 +13,11 @@ description: Establish project governance for AI-assisted development. Use when 
 
 ## Actions
 
-1. Create or verify the project document directory described in `00_入口总览/项目文档目录结构.md`.
-2. Create `00_项目治理/项目推进主控.md` from `02_模板库/模板_项目推进主控.md` and establish the initial single mainline and current step.
-3. Define roles and responsibilities with `02_模板库/模板_项目角色职责RACI表.md`.
-4. Define AI usage boundaries with `02_模板库/模板_AI使用边界与安全规范.md`.
-5. Define phase entry/exit gates with `02_模板库/模板_阶段准入准出检查表.md`.
-6. Define prompt and context rules with `02_模板库/模板_Prompt与上下文管理规范.md`.
-7. Define AI effectiveness metrics with `02_模板库/模板_AI效果度量表.md`.
-
-## Outputs
-
-- Project role and responsibility table.
-- Project master control with one current main step.
-- AI usage boundary and safety rules.
-- Stage gate checklist.
-- Initial AI effectiveness metrics.
+1. 确认项目根目录和文档根目录。已有项目先读文档根下的 `00_项目治理/项目推进主控.md`，保留进度和项目差异，不覆盖已有文件。首次装配从指定来源包的模板库取主控、项目接入装配清单，分别落为治理目录下的同名文件（去掉“模板_”）。
+2. 按装配清单第 3–7 节逐项核对并补齐：根目录项目 AGENTS.md（指向实际主控，不复制母库维护指令）、治理文件、公共规则、适用技术栈、已确认的项目专属约束。明确角色、安全边界和阶段门禁；RACI 和度量表按需使用。
+3. 从来源包复制已启用技能到 `00_项目治理/AI执行技能/<skill-name>/SKILL.md`，包含运行必需的配套文件。在同级“已启用技能清单.md”登记触发条件、输入、输出及主控回写位置。按第 8 节只装配当前需要的业务模板。
+4. 在装配清单登记来源版本、实际项目路径和结果。在主控执行卡登记唯一当前步骤、输入、适用规则和技能、验收条件及下一动作。复核时仅使用项目副本；缺少必需来源或有冲突时列出缺项，停止受影响的装配，不伪造文件或勾选通过。
 
 ## Exit Criteria
 
-- Core roles are assigned.
-- AI red lines are explicit.
-- Stage gates are accepted.
-- The master control exists and identifies the current step, required inputs, acceptance criteria, and next action.
-- The project can safely move to product context collection.
+按装配清单第 10 节从项目入口实际打开主控、两份清单及执行卡所需文件，检查技能和规则可读、路径有效、无母库运行依赖。记录证据和待确认项；仅在适用项通过且人工确认后结束启动。
