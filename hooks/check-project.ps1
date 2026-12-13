@@ -34,6 +34,12 @@ function Rows($body, $heading) {
 
 $null = Read-Local 'AGENTS.md' $repo
 $master = Read-Local "$gov/项目推进主控.md"
+$null = Read-Local "$gov/工程标准化规范.md"
+foreach ($row in (Rows $master '## 1.')) {
+    if ($row[0] -eq '当前功能主档路径' -and $row[1]) {
+        $null = Read-Local $row[1]
+    }
+}
 $manifest = Read-Local "$gov/项目接入装配清单.md"
 $skills = Read-Local "$gov/AI执行技能/已启用技能清单.md"
 foreach ($section in '## 3.', '## 4.') {

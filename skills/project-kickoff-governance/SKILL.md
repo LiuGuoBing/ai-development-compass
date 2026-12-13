@@ -20,4 +20,6 @@ description: Establish project governance for AI-assisted development. Use when 
 
 ## Exit Criteria
 
+核对治理目录中的《工程标准化规范》及项目差异。只有需要独立交接时才按清单第 8 节建立功能主档，在主控第 2B 节登记，并在该功能为当前任务时填写第 1 节的相对路径。
+
 按装配清单第 10 节从项目入口实际打开主控、两份清单及执行卡所需文件，检查技能和规则可读、路径有效、无母库运行依赖。记录证据和待确认项；仅在适用项通过且人工确认后结束启动。

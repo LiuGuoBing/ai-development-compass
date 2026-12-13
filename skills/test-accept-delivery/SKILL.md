@@ -11,7 +11,8 @@ description: Run integration, testing, acceptance, and delivery checks for AI-as
 
 ## Actions
 
-1. Use `T16_模板_联调记录.md` for frontend-backend integration.
+1. 核对实际运行构建与获批依据版本，集成后重新验证受影响业务路径。按项目内《工程标准化规范》区分缺陷、需求变化和未验证项，结论回写主控，已有功能主档只索引证据。以下记录按实际场景选用，小改动可在执行卡记录等价证据。
+   Use `T16_模板_联调记录.md` for frontend-backend integration.
 2. Use `T17_模板_测试计划与用例.md` for functional, API, permission, abnormal, boundary, and regression tests.
 3. Use `T18_模板_缺陷记录与回归清单.md` for defects and retest.
 4. Use `T19_模板_验收报告.md` for final acceptance.
