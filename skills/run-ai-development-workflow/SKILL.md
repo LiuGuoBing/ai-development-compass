@@ -25,6 +25,12 @@ Use this as the top-level dispatcher for a project. Treat `00_项目治理/项�
 
 ## Operating Steps
 
+业务项目每个主步骤都执行以下判断，不依赖单独启动复盘技能：
+
+- 开始前按当前功能、技术栈查本地相关 BASE、EXP 和历史缺陷；核实边界，只将匹配项和验证动作列入执行卡。
+- 发生人工纠正、反复返工、典型失败或有效新做法时保留事实。能改变后续做法才查重并更新原 EXP 或记待验证候选；没有经验库且无候选时不建文件。
+- 关闭前在主控第 7 节记录“本轮经验：无新增”或新增、更新、复验的 EXP 及结果。只读任务只提出回写建议，不代签或关闭步骤。里程碑按需调用已启用的复盘技能整理增量。
+
 1. For a concrete project, read `00_项目治理/项目推进主控.md` first. For framework maintenance, read `README_文件索引.md`, `AGENTS.md`, `vault/project-state.md`, and `00_入口总览/AI辅助开发推进主线.md`.
    For project execution, resolve template IDs through `00_项目治理/项目接入装配清单.md` and enabled skills through `00_项目治理/AI执行技能/已启用技能清单.md`. Use the registered local paths, not source-library filenames. If required assets are missing, report the gap and pause affected work. For initial setup without a master, start with project-kickoff-governance.
 2. Confirm the control-file version, current main step, current status, previous-step evidence, required inputs, and next action. Do not infer a different current step from supporting files.

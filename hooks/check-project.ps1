@@ -55,6 +55,9 @@ $enabled = @()
 foreach ($row in (Rows $skills '## 2.')) {
     if ($row[-1] -ne '已启用') { continue }
     $null = Read-Local $row[3]
+    if ($row[0] -eq 'retrospect-and-improve') {
+        $null = Read-Local '08_复盘沉淀/复盘与经验积累规范.md'
+    }
     $enabled += $row[3]
 }
 $count = 0
