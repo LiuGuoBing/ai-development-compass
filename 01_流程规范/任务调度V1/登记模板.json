@@ -1,0 +1,26 @@
+{
+  "projects": [
+    {
+      "project_id": "PRJ-DEMO",
+      "name": "示例项目",
+      "root": "demo/docs",
+      "status": "ACTIVE",
+      "owner": "HUMAN:lead",
+      "identities": [
+        "HUMAN:lead",
+        "AI:dev01"
+      ]
+    },
+    {
+      "project_id": "PRJ-QA",
+      "name": "接收示例",
+      "root": "qa/docs",
+      "status": "ACTIVE",
+      "owner": "HUMAN:qa",
+      "identities": [
+        "HUMAN:qa",
+        "HUMAN:lead"
+      ]
+    }
+  ]
+}

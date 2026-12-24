@@ -49,9 +49,36 @@ def check(x, spec, loc):
             stamp(x)
 
 
-def validate(files, package):
-    schema = json.loads((package/'schema.json').read_text('utf-8-sig'))
-    flow = json.loads((package/'enums.json').read_text('utf-8-sig'))['transitions']
+def check_transfer(h, hid, transitions, updated):
+    events = h['handoff_history']
+    require(events[0]['status'] == 'SENT', hid + ': initial SENT')
+    previous = None
+    for e in events:
+        status = e['status']
+        require(stamp(e['at']) <= updated, hid + ': future event')
+        for field, state in [('rejection_reason', 'REJECTED'), ('recheck_reason', 'RECHECK')]:
+            require((field in e) == (status == state), hid + ': ' + field)
+        if status == 'CONFIRMED':
+            require(e.get('confirmed_version') == e['version'] and e.get('confirmed_by') == e['by']
+                    and e.get('confirmed_at') == e['at'], hid + ': confirmation')
+        else:
+            require(not any(k.startswith('confirmed_') for k in e), hid + ': stale confirmation')
+        if previous:
+            require(stamp(previous['at']) <= stamp(e['at']) and status in transitions[previous['status']],
+                    hid + ': illegal handoff transition')
+            require(status == 'RECHECK' or (previous['version'], previous['artifact']) ==
+                    (e['version'], e['artifact']), hid + ': change requires RECHECK')
+        previous = e
+    snapshot = {k:v for k,v in h.items() if k not in ('id','target','handoff_history')}
+    require(snapshot == {k:v for k,v in events[-1].items() if k not in ('at','by')},
+            hid + ': handoff snapshot mismatch')
+
+
+def validate(files, package, full=False, root=None):
+    schemas = {}
+    enums = json.loads((package/'enums.json').read_text('utf-8-sig'))
+    flow = enums['transitions']
+    documents, mappings = [], set()
     tasks, docs, refs, transfers = {}, set(), set(), set()
     for file in files:
         lines = file.read_text('utf-8-sig').splitlines()
@@ -59,7 +86,15 @@ def validate(files, package):
         require(lines.count(marker+'task-board') == 1, f'{file}: task-board block')
         start = lines.index(marker+'task-board') + 1
         doc = json.loads('\n'.join(lines[start:lines.index(marker, start)]), object_pairs_hook=unique)
-        check(doc, schema, str(file))
+        version = doc.get('schema_version') if isinstance(doc, dict) else None
+        require(version in ('1.0','1.1'), str(file) + ': schema_version')
+        if version not in schemas:
+            name = 'schema.json' if version == '1.0' else 'schema-1.1.json'
+            schemas[version] = json.loads((package/name).read_text('utf-8-sig'))
+        check(doc, schemas[version], str(file))
+        if full:
+            path = file.resolve().relative_to((root or Path.cwd()).resolve()).as_posix()
+            documents.append(dict(path=path, document=doc))
         project = doc['project_id'] + '/'
         key = project + doc['doc_id']
         require(key not in docs, key)
@@ -75,6 +110,10 @@ def validate(files, package):
             tid = project + task['task_id']
             require(tid not in tasks, 'duplicate '+tid)
             tasks[tid] = task
+            if 'legacy_id' in task:
+                old_key = (project, task['legacy_id'])
+                require(old_key not in mappings, tid + ': duplicate legacy_id')
+                mappings.add(old_key)
             history = task['history']
             status = task['status']
             require(history[0]['status'] == 'TODO' and history[-1]['status'] == status and
@@ -95,6 +134,8 @@ def validate(files, package):
                 hid = project + h['id']
                 require(hid not in transfers, 'duplicate '+hid)
                 transfers.add(hid)
+                if version == '1.1':
+                    check_transfer(h, hid, enums['handoff_transitions'], stamp(task['updated_at']))
                 if h['status'] == 'CONFIRMED':
                     require(h.get('confirmed_by') and h.get('confirmed_at') and
                             h.get('confirmed_version') == h['version'], hid + ': confirmation')
@@ -141,16 +182,20 @@ def validate(files, package):
         require(not reasons or task['status'] in ('TODO','BLOCKED','PAUSED','CANCELLED'), k + ': ' + str(reasons))
         output.append(dict(key=k, status=task['status'], ready=task['status']=='TODO' and not reasons,
                            reasons=reasons))
-    return output
+    return dict(documents=documents, decisions=output) if full else output
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--package', type=Path, default=Path(__file__).resolve().parents[1]/'01_流程规范'/'任务调度V1')
     parser.add_argument('files', nargs='+', type=Path)
+    parser.add_argument('--output', choices=['summary','full'], default='summary')
+    parser.add_argument('--root', type=Path, default=Path.cwd())
     args = parser.parse_args()
     try:
-        for row in validate(args.files, args.package):
+        full = args.output == 'full'
+        result = validate(args.files, args.package, full, args.root)
+        for row in ([result] if full else result):
             print(json.dumps(row, ensure_ascii=False))
     except (OSError, ValueError, KeyError, RecursionError) as error:
         sys.exit(f'INVALID: {error}')

@@ -17,6 +17,8 @@ PowerShell 脚本入库统一使用 UTF-8 BOM，详见[工程标准化规范](..
 
 调度 V1（Python 3.10+，标准库）：在母库运行 `python hooks/check-dispatch.py 01_流程规范/任务调度V1/脱敏示例.md`。项目副本使用 `python check-dispatch.py --package . 任务.md 交接.md`（在规范包目录运行，换成全部实际文档路径）。仅退出 0 可消费。校验器针对随附 Schema 的字段子集及业务规则，不验证授权真实性、证据内容或历史快照差异。
 
+运行 `python hooks/test-dispatch.py` 回归两版协议。`--output full --root <共同文档根>` 返回 documents 和 decisions；路径超出根目录时整批失败。
+
 以下机制参考 GitHub Spec Kit 的覆盖分析、OpenSpec 的增量变更和 Ruler 的单源分发，按本库格式独立实现，不依赖外部工具。
 
 ### 本步编号覆盖（可选）

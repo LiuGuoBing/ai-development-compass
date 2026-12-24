@@ -65,6 +65,12 @@
     "REJECTED": "退回",
     "RECHECK": "待复核"
   },
+  "handoff_transitions": {
+    "SENT": ["REJECTED", "CONFIRMED", "RECHECK"],
+    "CONFIRMED": ["RECHECK"],
+    "REJECTED": ["SENT", "RECHECK"],
+    "RECHECK": ["SENT", "CONFIRMED", "REJECTED", "RECHECK"]
+  },
   "transitions": {
     "TODO": [
       "IN_PROGRESS",
