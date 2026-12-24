@@ -15,6 +15,14 @@ PowerShell 脚本入库统一使用 UTF-8 BOM，详见[工程标准化规范](..
 
 ## 使用方式
 
+在 PowerShell 7 中，从母库按装配清单第 5A 节传入完整选用列表，逐仓只读核对。例如：
+
+```powershell
+./hooks/check-code-rules.ps1 -CodeRoot F:/projects/backend -DocsRoot F:/projects/docs -Mode 复制 -Rules 'common/ai-behavior.md','java/rules/java-development.mdc','project/业务与模块边界.md'
+```
+
+同仓使用 `-Mode 引用`，文档根须位于代码根内。入口按模板每行写 `- 相对路径`。独立仓比较文件字节，换行差异也会报出。仅检查指定列表和入口中的治理文件名，不代替实际从入口访问主控、确认完整性和人工评审。
+
 启用 retrospect-and-improve 时核对项目内复盘规范；不要求预建空经验库或报告。
 
 项目检查要求治理目录有工程标准化规范。主控第 1 节“当前功能主档路径”可留空，填入时检查该文件是否可读。历史功能主档和验收内容仍由人工核对。

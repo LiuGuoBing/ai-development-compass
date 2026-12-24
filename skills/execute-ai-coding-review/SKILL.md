@@ -13,7 +13,7 @@ description: Execute AI-assisted coding with human review discipline. Use when i
 
 1. Read the task and relevant source files before editing.
 2. Keep edits within the declared scope.
-3. Read project AGENTS.md and the current master card. Resolve T15 and applicable rules via `00_项目治理/项目接入装配清单.md` and `00_项目治理/AI约束规则/`. Report missing required inputs before affected work.
+3. 从目标代码仓 AGENTS.md 读取唯一主控执行卡，按项目装配清单第 5A 节核对本仓技术栈、入口、实际规则路径与版本。同仓读文档规则，独立仓检查 .ai/rules/ 副本与项目有效规则一致。缺失、冲突或过期时暂停相关编码，报告差异，不自行覆盖。评审按 T15 核对实际遵循情况。
 4. Run the validation method defined in the task.
 5. Use `T15_模板_AI代码Review清单.md` to review:
    - requirement match
