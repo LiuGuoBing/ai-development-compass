@@ -33,6 +33,8 @@ description: Execute AI-assisted coding with human review discipline. Use when i
 
 ## Exit Criteria
 
+执行开发任务时按调度 V1 更新 TASK 块的结果、修改文件、验证证据、下一角色及同步情况，追加历史和修订。校验回读后才可提交评审；只读评审不代写状态。
+
 - Changes match the task.
 - Required validation has run or the reason it could not run is recorded.
 - Human review can make an informed accept/reject decision.

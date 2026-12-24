@@ -1,0 +1,132 @@
+{
+  "status": {
+    "TODO": "待办",
+    "IN_PROGRESS": "执行中",
+    "PENDING_REVIEW": "待评审",
+    "PENDING_TEST": "待测试",
+    "REWORK": "待整改",
+    "PENDING_ACCEPTANCE": "待验收",
+    "ACCEPTED": "已验收",
+    "CLOSED": "已关闭",
+    "BLOCKED": "阻塞",
+    "PAUSED": "暂停",
+    "CANCELLED": "已取消"
+  },
+  "task_type": {
+    "PRODUCT": "产品",
+    "DESIGN": "设计",
+    "DEV": "开发",
+    "REVIEW": "评审",
+    "TEST": "测试",
+    "FIX": "整改",
+    "DELIVERY": "交付",
+    "DOC": "文档"
+  },
+  "priority": {
+    "P0": "紧急",
+    "P1": "高",
+    "P2": "普通",
+    "P3": "低"
+  },
+  "role": {
+    "PRODUCT": "产品",
+    "DESIGN": "设计",
+    "DEV": "开发",
+    "REVIEW": "评审",
+    "TEST": "测试",
+    "OWNER": "负责人",
+    "OPS": "运维"
+  },
+  "verification": {
+    "NOT_RUN": "未验证",
+    "PASS": "通过",
+    "FAIL": "失败"
+  },
+  "document_sync": {
+    "PENDING": "待同步",
+    "SYNCED": "已同步",
+    "FAILED": "同步失败"
+  },
+  "doc_type": {
+    "TASK": "任务",
+    "MASTER": "主控",
+    "REQUIREMENT": "需求",
+    "DESIGN": "设计",
+    "REVIEW": "评审",
+    "TEST": "测试",
+    "DEFECT": "缺陷",
+    "ACCEPTANCE": "验收",
+    "HANDOFF": "交接",
+    "OTHER": "其他"
+  },
+  "handoff_status": {
+    "SENT": "待接收",
+    "CONFIRMED": "已接收",
+    "REJECTED": "退回",
+    "RECHECK": "待复核"
+  },
+  "transitions": {
+    "TODO": [
+      "IN_PROGRESS",
+      "BLOCKED",
+      "PAUSED",
+      "CANCELLED"
+    ],
+    "IN_PROGRESS": [
+      "PENDING_REVIEW",
+      "BLOCKED",
+      "PAUSED",
+      "CANCELLED"
+    ],
+    "PENDING_REVIEW": [
+      "PENDING_TEST",
+      "REWORK",
+      "BLOCKED",
+      "PAUSED",
+      "CANCELLED"
+    ],
+    "PENDING_TEST": [
+      "PENDING_ACCEPTANCE",
+      "REWORK",
+      "BLOCKED",
+      "PAUSED",
+      "CANCELLED"
+    ],
+    "REWORK": [
+      "IN_PROGRESS",
+      "BLOCKED",
+      "PAUSED",
+      "CANCELLED"
+    ],
+    "PENDING_ACCEPTANCE": [
+      "ACCEPTED",
+      "REWORK",
+      "BLOCKED",
+      "PAUSED",
+      "CANCELLED"
+    ],
+    "ACCEPTED": [
+      "CLOSED",
+      "REWORK",
+      "BLOCKED",
+      "PAUSED",
+      "CANCELLED"
+    ],
+    "BLOCKED": [
+      "TODO",
+      "IN_PROGRESS",
+      "REWORK",
+      "PAUSED",
+      "CANCELLED"
+    ],
+    "PAUSED": [
+      "TODO",
+      "IN_PROGRESS",
+      "REWORK",
+      "BLOCKED",
+      "CANCELLED"
+    ],
+    "CLOSED": [],
+    "CANCELLED": []
+  }
+}

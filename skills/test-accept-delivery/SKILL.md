@@ -29,6 +29,8 @@ description: Run integration, testing, acceptance, and delivery checks for AI-as
 
 ## Exit Criteria
 
+按调度 V1 关联原任务，失败退整改，通过交人工验收。交接版本变化重新核对，未收到真实人工决定不得代签或关闭。
+
 - Main flow, branch flow, abnormal flow, permission, and data scenarios are covered.
 - P0/P1 defects are closed or explicitly accepted.
 - Business owner or product owner accepts the module.

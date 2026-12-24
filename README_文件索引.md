@@ -68,6 +68,8 @@
 
 ### 01_流程规范
 
+[统一项目文档与任务调度数据规范 V1.0](<01_流程规范/任务调度V1/统一项目文档与任务调度数据规范 V1.0.md>)：同目录含 schema.json、enums.json 和脱敏示例。
+
 [开发工程规范装配标准](01_流程规范/开发工程规范装配标准.md)：项目文档到代码仓库的引用、复制与升级。
 
 [公共经验基线](01_流程规范/公共经验基线.md)供各项目选用已发布的实践及其正式依据。
@@ -81,6 +83,8 @@
 | `PRD生成与检查扩展_模板映射说明.md` | 说明 `create-prd` / `check-prd` 能力如何映射到现有模板和 Skill，而不形成第二套体系 |
 
 ### 02_模板库
+
+[任务调度元数据模板](02_模板库/模板_任务调度元数据.md)：嵌入正式 Markdown，不单建状态台账。
 
 [代码仓库 AI 入口模板](02_模板库/模板_代码仓库AI入口.md)：供实际工程创建或合并 AGENTS.md。
 
@@ -209,6 +213,10 @@
 | `permissions.md` | Agent 在本资料库中的允许、需确认、禁止行为 |
 
 ### hooks
+
+[check-dispatch.py](hooks/check-dispatch.py)：V1 调度文档及跨项目依赖检查。
+
+[check-coverage.ps1](hooks/check-coverage.ps1)：按当前步骤核对主控、T14、T17 的编号覆盖。规则副本预览及补齐见 [脚本用法](hooks/README.md)。
 
 [check-code-rules.ps1](hooks/check-code-rules.ps1)：逐仓核对入口和选定规则副本。
 

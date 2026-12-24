@@ -12,6 +12,8 @@ description: Convert technical design and minimum modules into AI-executable cod
 
 ## Actions
 
+调度 V1 为本轮任务建立唯一 TASK 块，维护主控登记路径、父子与跨项目依赖。复用原编号，不另填表格状态。
+
 1. 按项目内《工程标准化规范》核对当前功能的获批依据，已有功能主档只引用，不另建进度表。使用 T14 或当前执行卡。并行时记录输入版本、文件归属、集成负责人及合并后验证方式。
 2. Create one task per small, reviewable change. Keep the business module context attached.
 3. For each task, specify:

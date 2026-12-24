@@ -15,13 +15,31 @@ PowerShell 脚本入库统一使用 UTF-8 BOM，详见[工程标准化规范](..
 
 ## 使用方式
 
+调度 V1（Python 3.10+，标准库）：在母库运行 `python hooks/check-dispatch.py 01_流程规范/任务调度V1/脱敏示例.md`。项目副本使用 `python check-dispatch.py --package . 任务.md 交接.md`（在规范包目录运行，换成全部实际文档路径）。仅退出 0 可消费。校验器针对随附 Schema 的字段子集及业务规则，不验证授权真实性、证据内容或历史快照差异。
+
+以下机制参考 GitHub Spec Kit 的覆盖分析、OpenSpec 的增量变更和 Ruler 的单源分发，按本库格式独立实现，不依赖外部工具。
+
+### 本步编号覆盖（可选）
+
+在 PowerShell 7 传入主控及仅含当前步骤的 T14、T17 Markdown 文件，可传路径数组：
+
+```powershell
+./hooks/check-coverage.ps1 -Master ./项目推进主控.md -Step S001 -Tasks ./任务.md -Tests ./用例.md
+```
+
+使用模板原表头及半角竖线，不在单元格内嵌竖线。主控第 2B 节按 R-001、F-001、AC-01 登记，任务输入和用例第二列填 F-001/AC-01。检查关联缺失和超范围，不推断遗漏整条需求、业务语义或实测结论。非标准编号或小改动在执行卡人工核对。
+
+### 代码规则分发
+
+下方命令默认只检查。加 `-Action 预览` 列出待补文件；确认后加 `-Action 补齐` 仅复制缺失副本。先按模板配置 AGENTS.md，已有差异或入口漏列时不执行补齐。完成后用默认检查复核。
+
 在 PowerShell 7 中，从母库按装配清单第 5A 节传入完整选用列表，逐仓只读核对。例如：
 
 ```powershell
 ./hooks/check-code-rules.ps1 -CodeRoot F:/projects/backend -DocsRoot F:/projects/docs -Mode 复制 -Rules 'common/ai-behavior.md','java/rules/java-development.mdc','project/业务与模块边界.md'
 ```
 
-同仓使用 `-Mode 引用`，文档根须位于代码根内。入口按模板每行写 `- 相对路径`。独立仓比较文件字节，换行差异也会报出。仅检查指定列表和入口中的治理文件名，不代替实际从入口访问主控、确认完整性和人工评审。
+同仓使用 `-Mode 引用`，文档根须位于代码根内。入口按模板每行写 `- 相对路径`。检查六个入口字段和治理文件实际路径，自动纳入 common/ai-behavior.md 和 common/document-sync.md。独立仓比较文件字节，换行差异也会报出。存量入口先按模板补齐字段；平台识别、规则适用性、版本和回写事实仍需人工复核。
 
 启用 retrospect-and-improve 时核对项目内复盘规范；不要求预建空经验库或报告。
 
