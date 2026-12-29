@@ -60,3 +60,21 @@ pwsh -File ./hooks/check-project.ps1 -Root F:/projects/example -Docs docs
 
 运行 `python hooks/check-docs.py 项目文档根目录`，每次一个项目。默认核对普通 Markdown 行内相对路径、编号头重复或占位、阶段目录和主控。历史快照与模板跳过，按实际目录追加 `--skip 目录名`。旧目录试迁可用 `--links-only`。不解析锚点、引用式链接、复杂嵌套或任务状态。错误退出 1。配合 check-project.ps1 和 check-dispatch.py 使用。运行 `python hooks/test-docs.py` 复验。
 文件名以“备份.md”结尾的快照单列显示，不计入现行错误。默认略过隐藏路径、99_ 和备份_ 前缀路径、模板目录与模板文件。--skip 按名称匹配。编号检查限于引用行内的文档编号头，不检查完全缺失的编号头。
+
+## 独立开发仓首次编码前检查
+
+新建、接入、升级或更换技术栈时，在创建目录后、首次编码前运行 hooks/init-code-rules.ps1（PowerShell 7）。按装配清单 5A 选取公共、技术栈、项目专属规则及依赖，将确认的集合登记到项目文档 00_项目治理/开发仓装配/代码仓目录名.json。一个仓一份。示例仅演示字段，正式项目须按实际技术栈扩充 rules。
+
+```json
+{"repo":"demo","项目定位":"示例","代码结构":"src","适用模块及技术栈":"示例模块","规则来源版本":"v1","rules":["common/ai-behavior.md","common/document-sync.md"]}
+```
+
+从母库根执行，路径使用实际仓根。独立仓没有母库时，可配套分发两个规则脚本到同一工具目录。
+
+```powershell
+./hooks/init-code-rules.ps1 -CodeRoot ../demo -DocsRoot ../demo-docs -Action 预览
+./hooks/init-code-rules.ps1 -CodeRoot ../demo -DocsRoot ../demo-docs -Action 补齐
+./hooks/init-code-rules.ps1 -CodeRoot ../demo -DocsRoot ../demo-docs -Action 检查
+```
+
+授权后补齐仅创建缺失入口及选定副本，保留已存在的本地文件。已有入口按模板合并，冲突需先解决。检查对照登记字段、主控和装配清单路径、选用集合及源文件哈希，未验证母库提交真实性或 AI 运行时加载。把检查作为初始化流程和构建前置步骤，失败停止相关编码。仅创建文件夹不会运行脚本。同仓引用继续用原检查器。

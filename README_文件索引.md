@@ -241,3 +241,4 @@
 ## 文档治理与存量迁移
 
 [文档治理与存量迁移](01_流程规范/文档治理与存量迁移.md) · [文档检查说明](hooks/README.md) · [回归用例](hooks/test-docs.py)
+开发仓装配工具：[首次编码前检查](hooks/init-code-rules.ps1) · [空仓回归](hooks/test-init-code-rules.ps1) · [登记示例](01_流程规范/开发工程规范装配标准.md)
