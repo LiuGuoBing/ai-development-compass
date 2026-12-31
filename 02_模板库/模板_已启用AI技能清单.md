@@ -25,6 +25,9 @@
 | `structure-requirements` | 形成澄清问题、流程和验收 |  | `00_项目治理/AI执行技能/structure-requirements/SKILL.md` | 需求澄清 /  | 产品输入、访谈、待确认事项 | 澄清问题、用户故事、流程、验收 | 项目推进主控 | 是 | 未启用 |
 | `split-minimum-modules` | 拆分最小业务闭环和依赖 |  | `00_项目治理/AI执行技能/split-minimum-modules/SKILL.md` | 模块拆分 /  | 已确认需求、流程、验收 | 最小业务闭环、状态字典、依赖顺序 | 项目推进主控 | 是 | 未启用 |
 | `validate-demand-clarity` | 评估模糊需求并提出追问 |  | `00_项目治理/AI执行技能/validate-demand-clarity/SKILL.md` | 模糊需求评估 /  | 原始需求、原型、问题清单 | 清晰度结论和补充建议 | 项目推进主控 | 是 | 未启用 |
+| `project-goals` | 目标校准 |  | `00_项目治理/AI执行技能/project-goals/SKILL.md` | 项目启动、目标调整或迭代复盘时，将业务结果拆为可核验的成功指标 /  | 愿景、T01、实际数据 | 目标链与实测差距 | 当前执行卡及推进记录 | 是 | 未启用 |
+| `design-principles` | 原则决策 |  | `00_项目治理/AI执行技能/design-principles/SKILL.md` | 建立项目决策原则、比较可行方案或复盘重复纠偏时，明确取舍和适用边界 /  | 目标、约束、已确认经验 | 原则条目或取舍依据 | 当前执行卡及推进记录 | 是 | 未启用 |
+| `empirical-research` | 实证验证 |  | `00_项目治理/AI执行技能/empirical-research/SKILL.md` | 关键假设不确定、方案争议或试错成本高且证据会改变决策时开展最小验证；常规开发不触发 /  | 待决问题、目标、已有证据 | 验证结论与证据 | 当前执行卡及推进记录 | 是 | 未启用 |
 | `review-prd-quality` | 检查 PRD 漏项和冲突 |  | `00_项目治理/AI执行技能/review-prd-quality/SKILL.md` | PRD 质量检查 /  | PRD、需求资料、验收标准 | 漏项、冲突和修订建议 | 项目推进主控 | 是 | 未启用 |
 | `design-technical-solution` | 完成技术、API、数据库和风险设计 |  | `00_项目治理/AI执行技能/design-technical-solution/SKILL.md` | 技术方案 /  | 模块拆分、状态字典、技术约束 | 技术方案、API、数据库、风险 | 项目推进主控 | 是 | 未启用 |
 | `plan-ai-coding-tasks` | 拆解 AI 任务及其上下文 |  | `00_项目治理/AI执行技能/plan-ai-coding-tasks/SKILL.md` | 开发计划 /  | 技术方案、规则、验收 | 可 Review 的任务清单 | 项目推进主控 | 是 | 未启用 |

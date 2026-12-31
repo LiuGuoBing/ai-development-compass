@@ -25,6 +25,8 @@ Use this as the top-level dispatcher for a project. Treat `00_项目治理/项�
 
 ## Operating Steps
 
+按当前步骤选用已启用技能：目标定义或复盘用 `project-goals`，方案取舍用 `design-principles`，仅当关键不确定性会改变决策时用 `empirical-research`。不新增主步骤或例行报告。
+
 调度 V1 只读主控白名单内唯一任务块。先核当前步骤、权限与依赖，校验失败暂停派发；接单、阻塞、中断及结束前按规范实际回写并复核，禁止从摘要猜进度。按声明版本校验；V1.1 批次失败不得部分派发。
 
 业务项目每个主步骤都执行以下判断，不依赖单独启动复盘技能：

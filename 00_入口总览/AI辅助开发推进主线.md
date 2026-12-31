@@ -28,6 +28,8 @@ AI 推导与补全
 
 ## 2. 总体推进路径
 
+按当前步骤选用已启用技能：目标定义或复盘用 `project-goals`，方案取舍用 `design-principles`，仅当关键不确定性会改变决策时用 `empirical-research`。不新增主步骤或例行报告。
+
 ```text
 项目启动与治理
         ↓
